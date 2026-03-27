@@ -1,6 +1,6 @@
 # Scripting
 * Asset Definitions
-* Functions
+* [Functions](https://github.com/Willigamer3/druidstone_documentation/wiki/Functions)
 * Hooks
 
 # Assets
