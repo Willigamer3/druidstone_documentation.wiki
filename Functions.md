@@ -1,6 +1,6 @@
 Functions category lists :
 * ### 🧩 Main
-  * [General Utilities](https://github.com/Willigamer3/druidstone_documentation/wiki/general-utilities)
+  * [General Utilities](https://github.com/Willigamer3/druidstone_documentation/wiki/Functions#general-utilities)
   * Game State
   * Campaign
 * ### 🗺️ Map & Level
