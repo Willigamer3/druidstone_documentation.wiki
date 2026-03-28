@@ -1,7 +1,7 @@
 # Scripting
 * Asset Definitions
 * [Functions](https://github.com/Willigamer3/druidstone_documentation/wiki/Functions)
-* Hooks
+* [Hooks](#hooks)
 
 # Assets
 * Flags
