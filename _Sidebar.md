@@ -8,4 +8,4 @@
 * Diagram
 * Flags
 * Missions
-* Sounds
+* [Sounds](https://github.com/Willigamer3/druidstone_documentation/wiki/Sounds)
