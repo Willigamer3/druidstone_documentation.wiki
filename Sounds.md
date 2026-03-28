@@ -67,9 +67,12 @@ List of predefined sounds
 "dire_wolf_attack"\
 "dire_wolf_damaged"\
 "dire_wolf_die"\
+"dire_wolf_freeze"\
 "dire_wolf_move"\
 "door_open_prison"\
-"door_open_metal"
+"door_open_metal"\
+"dryad_damaged"\
+"dryad_die"
 
 ### E
 "eoten_attack"\
@@ -103,6 +106,9 @@ List of predefined sounds
 "gem"
 
 ### H
+"hand_crossbow"\
+"haste"\
+"hero_damaged"\
 "hero_die"\
 "human_guard_attack"\
 "human_guard_damaged"\
@@ -110,6 +116,7 @@ List of predefined sounds
 "human_guard_move"
 
 ### I
+"hit"\
 "ice_demon_attack"\
 "ice_demon_cast"\
 "ice_demon_damaged"\
@@ -141,6 +148,8 @@ List of predefined sounds
 "mad_eye_damaged"\
 "mad_eye_die"\
 "mad_eye_move"\
+"mage_damaged"\
+"mage_die"\
 "move"\
 "move_water"\
 "move_water_enter"
@@ -150,15 +159,21 @@ List of predefined sounds
 "necromancer_damaged"\
 "necromancer_die"\
 "necromancer_move"\
+"ninja_damaged"\
+"ninja_die"\
 "none"
+"nuala_damaged"\
+"nuala_die"\
 
 ### O
 
 ### P
+"pendant"\
 "portal_spawn"\
 "power_attack"\
 "pressure_plate_down"\
-"pressure_plate_up"
+"pressure_plate_up"\
+"protect"
 
 ### Q
 
@@ -174,7 +189,6 @@ List of predefined sounds
 "reward"
 
 ### S
-"shock_hit"\
 "scorpion_attack"\
 "scorpion_damaged"\
 "scorpion_die"\
@@ -188,6 +202,9 @@ List of predefined sounds
 "shido_summon_damaged"\
 "shido_summon_die"\
 "shido_summon_move"\
+"shield"\
+"shield_hit"\
+"shock_hit"\
 "siren_cast"\
 "siren_damaged"\
 "siren_die"\
@@ -231,6 +248,7 @@ List of predefined sounds
 "swing"
 
 ### T
+"throw"
 
 ### U
 "undead_monk_attack"\
