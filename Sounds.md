@@ -174,7 +174,7 @@ List of predefined sounds
 "necromancer_move"\
 "ninja_damaged"\
 "ninja_die"\
-"none"
+"none"\
 "nuala_damaged"\
 "nuala_die"\
 
