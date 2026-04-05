@@ -1,8 +1,11 @@
 List of predefined sounds
 
 ### A
+"action_surge"\
+"ankh"
 
 ### B
+"bandage"\
 "barrel_damaged"\
 "barrel_die"\
 "basilisk_attack"\
@@ -36,6 +39,7 @@ List of predefined sounds
 ### C
 "card"\
 "cast"\
+"caustic_bomb"\
 "centipede_attack"\
 "centipede_damaged"\
 "centipede_die"\
@@ -51,7 +55,8 @@ List of predefined sounds
 "coppe_attack"\
 "coppe_damaged"\
 "coppe_die"\
-"coppe_move"
+"coppe_move"\
+"cure"
 
 ### D
 "darkbolt_hit"\
@@ -69,6 +74,7 @@ List of predefined sounds
 "dire_wolf_die"\
 "dire_wolf_freeze"\
 "dire_wolf_move"\
+"dispel_bomb"\
 "door_open_prison"\
 "door_open_metal"\
 "dryad_damaged"\
@@ -92,11 +98,12 @@ List of predefined sounds
 "explosion"
 
 ### F
-"freeze"\
 "fireball"\
 "fireball_hit"\
+"flame_mihr"\
 "found_item"\
-"forcefield_shatter"
+"forcefield_shatter"\
+"freeze"
 
 ### G
 "gelatinus_attack"\
@@ -117,12 +124,13 @@ List of predefined sounds
 
 ### I
 "hit"\
+"ice"\
 "ice_demon_attack"\
 "ice_demon_cast"\
 "ice_demon_damaged"\
 "ice_demon_die"\
 "ice_demon_move"\
-"ignited"
+"ignited"\
 "imp_attack"\
 "imp_damaged"\
 "imp_die"\
@@ -141,7 +149,11 @@ List of predefined sounds
 "larva_damaged"\
 "larva_die"\
 "larva_move"\
-"larva_suck"
+"larva_suck"\
+"librarians_book"\
+"lightning"\
+"lure"\
+"lure_fernos"
 
 ### M
 "mad_eye_attack"\
@@ -150,6 +162,7 @@ List of predefined sounds
 "mad_eye_move"\
 "mage_damaged"\
 "mage_die"\
+"menhir_shards"\
 "move"\
 "move_water"\
 "move_water_enter"
@@ -169,15 +182,19 @@ List of predefined sounds
 
 ### P
 "pendant"\
+"pocket_watch"\
 "portal_spawn"\
+"potion"\
 "power_attack"\
 "pressure_plate_down"\
 "pressure_plate_up"\
-"protect"
+"protect"\
+"pull"
 
 ### Q
 
 ### R
+"raise_dead"\
 "rat_attack"\
 "rat_damaged"\
 "rat_die"\
@@ -186,6 +203,7 @@ List of predefined sounds
 "red_priest_damaged"\
 "red_priest_die"\
 "red_priest_move"\
+"revive"\
 "reward"
 
 ### S
@@ -221,6 +239,8 @@ List of predefined sounds
 "skeleton_boss_damaged"\
 "skeleton_boss_die"\
 "skeleton_boss_move"\
+"skull"\
+"slice"\
 "slug_attack"\
 "slug_damaged"\
 "slug_die"\
@@ -245,9 +265,13 @@ List of predefined sounds
 "stalker_damaged"\
 "stalker_die"\
 "stalker_move"\
-"swing"
+"somersault"\
+"swing"\
+"syringe"
 
 ### T
+"tear_of_aether"\
+"teleport"\
 "throw"
 
 ### U
@@ -265,6 +289,7 @@ List of predefined sounds
 "undead_monk3_move"
 
 ### V
+"vanish"\
 "void_haunt_attack"\
 "void_haunt_damaged"\
 "void_haunt_die"\
