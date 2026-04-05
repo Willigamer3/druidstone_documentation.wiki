@@ -176,7 +176,7 @@ List of predefined sounds
 "ninja_die"\
 "none"\
 "nuala_damaged"\
-"nuala_die"\
+"nuala_die"
 
 ### O
 
@@ -297,7 +297,7 @@ List of predefined sounds
 "void_haunt_boss_attack"\
 "void_haunt_boss_damaged"\
 "void_haunt_boss_die"\
-"void_haunt_boss_move"\
+"void_haunt_boss_move"
 
 ### W
 "wasp_attack"\
@@ -305,11 +305,11 @@ List of predefined sounds
 "wasp_die"\
 "wasp_move"\
 "wasp_nest_die"\
-"wood_troll_attack"
-"wood_troll_damaged"
-"wood_troll_die"
-"wood_troll_move"
-"wood_troll_throw_rock"\
+"wood_troll_attack"\
+"wood_troll_damaged"\
+"wood_troll_die"\
+"wood_troll_move"\
+"wood_troll_throw_rock"
 
 ### X
 
