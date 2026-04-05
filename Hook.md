@@ -95,6 +95,8 @@ To hook into these, define the handler function in the level script and then eit
 * `on_ai_begin_turn(mob)` *Called before AI activates a mob*
 * `on_ai_end_turn(mob)` *Called after AI has finished activating a mob*
 * `on_attack_hit(attacker, target, dmg, dmg_flags)` *Called after resolving a melee/ranged attack. Not called if the target died*
+> [!WARNING]
+> At the moment, this hook doesn't work and doesn't allow you to uses any hit event mobs/objects
 * `on_attempt_move_to(mob, obj, dir)` *Called before mob tries to move to a space occupied by an object. The callback may return `false` to cancel the move*
 * `on_begin_battle_round(mob, round)` *Called at the start of each battle round for each mob*
 * `on_click(mob, target, x, y)` *Called when an object is clicked. Return `true` to indicate that the click was intercepted*
