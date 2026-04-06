@@ -109,5 +109,24 @@ line24@{ curve: stepAfter }
 line25@{ curve: stepAfter }
 line26@{ curve: stepAfter }
 
-click A callback "Tooltip for a callback"
+click A callback "#2 Total Ennemies HP: 57 (75 with crysts hps)"
+click a1 callback "Total Ennemies HP: 74 (90 with extra spawns)"
+click B callback "Total Ennemies HP: 76 (86 with wasp nest)"
+click C callback "Total Ennemies HP: 76"
+click c1 callback "Total Ennemies HP: 83"
+click D callback "Total Ennemies HP: 143"
+click d1 callback "Total Ennemies HP: 69"
+click d1a callback "#1 Total Ennemies HP: 109 ----------#2 Total Ennemies HP: 96"
+click E callback "#1 Total Ennemies HP: 126 ----------#2 Total Ennemies HP: 111"
+click e1 callback "Total Ennemies HP: 151"
+click F callback "Total Ennemies HP: 142"
+click G callback "#1 Total Ennemies HP: 159 ----------#2 Total Ennemies HP: 98"
+click H callback "Total Ennemies HP: 118"
+click I callback "#1 Total Ennemies HP: 79 ----------#2 Total Ennemies HP: "
+click i1 callback "Total Ennemies HP: "
+click i1a callback "Total Ennemies HP: "
+click J callback "Total Ennemies HP: "
+click K callback "Total Ennemies HP: "
+click L callback "Total Ennemies HP: "
+click M callback "Total Ennemies HP: "
 ```
