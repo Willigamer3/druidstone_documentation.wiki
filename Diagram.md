@@ -21,40 +21,40 @@ classDef foobartypo stroke:#3A97DE
 * Trufflecap Heaven
 * The Oak Shield's Demand]
     direction LR
-    A line2@--> a1["`**Stormhold Keep**`"
+    A line1@--> a1["`**Stormhold Keep**`"
 * The Beacon Fires of Stormhold]
 
     direction TD
-    A line1@==> B["`**Emnia Wood**`"
+    A line2@==> B["`**Emnia Wood**`"
 * The Pyriform Egg]
 
     B line3@==> C["`**Phirian Wetlands**`"
 * The Graves of Brothers Grim]
     direction LR
-    C line5@--> trial1@{ shape: hex, label: "**Trial of the Cryon Blocks**" }
-    C line6@--> c1["`**The Placid Glade**`"
+    C line4@--> trial1@{ shape: hex, label: "**Trial of the Cryon Blocks**" }
+    C line5@--> c1["`**The Placid Glade**`"
 * The Shido in Trouble]
-    c1 line7@-.-> c1a("`**Azure Coastal Cave**`"
+    c1 linecustom1@-.-> c1a("`**Azure Coastal Cave**`"
 * The Sparkling Shards)
 
     direction TD
-    C line4@==> D["`**Bummur Cave**`"
+    C line6@==> D["`**Bummur Cave**`"
 * The Prisoner]
     direction LR
-    D line9@--> d1["`**Oakfield Grove**`"
+    D line7@--> d1["`**Oakfield Grove**`"
 * The Young Usurper]
-    d1 line10@--> d1a["`**Smoketop Crag**`"
+    d1 line8@--> d1a["`**Smoketop Crag**`"
 * Deathtrap Dungeon
 * Tick Tock]
-    d1 line11@-.-> trialcustom1@{ shape: trap-b, label: "**Trial of the Mythical Gates**" }
+    d1 linecustom2@-.-> trialcustom1@{ shape: trap-b, label: "**Trial of the Mythical Gates**" }
 
     direction TD
-    D line8@==> E["`**Trial'goth Mines**`"
+    D line9@==> E["`**Trial'goth Mines**`"
 * The Back Door
 * The Dark Ritual]
     direction LR
-    E line13@--> trial2@{ shape: hex, label: "**Trial of the Statuary**" }
-    E line14@--> e1["`**Thorn Lake**`"
+    E line10@--> trial2@{ shape: hex, label: "**Trial of the Statuary**" }
+    E line11@--> e1["`**Thorn Lake**`"
 * Captives]
 
     E line12@==> F["`**The Glistening Cove**`"
@@ -62,40 +62,42 @@ classDef foobartypo stroke:#3A97DE
     e1 & F linecustom3@-.-> e1f1("`**Shatterwood Soak**`"
 * The Prodigy)
 
-    F line15@==> G["`**Arken Temple**`"
+    F line13@==> G["`**Arken Temple**`"
 * The Arken Temple
 * Ritual of the Moon]
     direction LR
-    G line18@--> trial3@{ shape: hex, label: "**Trial of Fire**" }
+    G line14@--> trial3@{ shape: hex, label: "**Trial of Fire**" }
+    G linecustom4@-.-> g1("`**Millerlow Valley**`"
+* Prohibited Notes)
 
     direction TD
-    G line16@==> H["`**Ishargo Highlands**`"
-* Icy Death] line17@ === I["`**The Fortress**`"
+    G line15@==> H["`**Ishargo Highlands**`"
+* Icy Death] line16@ === I["`**The Fortress**`"
 * Captured
 * The Escape]
     direction LR
-    I line20@--> trial4@{ shape: hex, label: "**Trial of Lightning**" }
-    I line21@--> i1["`**Village of Jaharka**`"
+    I line17@--> trial4@{ shape: hex, label: "**Trial of Lightning**" }
+    I line18@--> i1["`**Village of Jaharka**`"
 * The Necromancer]
-    i1 line22@--> i1a["`**Crescentwood Cemetery**`"
+    i1 line19@--> i1a["`**Crescentwood Cemetery**`"
 * The Tomb of the Fungus King]
 
     direction TD
-    I line19@==> J["`**Sanctuary**`"
+    I line20@==> J["`**Sanctuary**`"
 * Battle of the Sanctuary]
 
-    J line23@==> K["`**Niederdorf Mansion**`"
+    J line21@==> K["`**Niederdorf Mansion**`"
 * Niederdorf Mansion
 * Asylum
 * Battle of Brothers]
     direction LR
-    K line25@--> trial5@{ shape: hex, label: "**Trial of the Illumentalist**" }
+    K line22@--> trial5@{ shape: hex, label: "**Trial of the Illumentalist**" }
 
     direction TD
-    K line24@==> L["`**Monastery of Plurality**`"
+    K line23@==> L["`**Monastery of Plurality**`"
 * Slumbering Evil]
 
-    L line26@==> M["`**Old Bymyrian Ruins**`"
+    L line24@==> M["`**Old Bymyrian Ruins**`"
 * Temple of the Stone
 * The Black-hooded Man
 * The Void
@@ -108,27 +110,28 @@ line4@{ curve: stepAfter }
 line5@{ curve: stepAfter }
 line6@{ curve: stepAfter }
 line7@{ curve: stepAfter }
-line8@{ curve: stepAfter }
+line8@{ curve: stepBefore }
 line9@{ curve: stepAfter }
-line10@{ curve: stepBefore }
+line10@{ curve: stepAfter }
 line11@{ curve: stepBefore }
 line12@{ curve: stepBefore }
 line13@{ curve: stepAfter }
-line14@{ curve: stepAfter }
+line14@{ curve: stepBefore }
 line15@{ curve: stepAfter }
 line16@{ curve: stepBefore }
 line17@{ curve: stepAfter }
-line18@{ curve: stepAfter }
-line19@{ curve: stepBefore }
-line20@{ curve: stepAfter }
-line21@{ curve: stepBefore }
-line22@{ curve: stepAfter }
-line23@{ curve: stepAfter }
-line24@{ curve: stepBefore }
-line25@{ curve: stepBefore }
-line26@{ curve: stepAfter }
+line18@{ curve: stepBefore }
+line19@{ curve: stepAfter }
+line20@{ curve: stepBefore }
+line21@{ curve: stepAfter }
+line22@{ curve: stepBefore }
+line23@{ curve: stepBefore }
+line24@{ curve: stepAfter }
 
+linecustom1@{ curve: stepAfter }
+linecustom2@{ curve: stepBefore }
 linecustom3@{ curve: stepAfter }
+linecustom4@{ curve: stepAfter }
 
 
 click A callback "#2 Total Ennemies HP: 57 (75 with crysts hps)"
@@ -155,6 +158,7 @@ click M callback "#1 Total Ennemies HP: 249 ------------#2 Total Ennemies HP: 21
 click trialcustom1 callback "------------ Mod: The Journey ------------"
 click c1a callback "------------ Mod: The Journey ------------Total Ennemies HP: --"
 click e1f1 callback "------------ Mod: The Journey ------------Total Ennemies HP: --"
+click g1 callback "------------ Mod: The Journey ------------Total Ennemies HP: --"
 
 
 
@@ -175,4 +179,5 @@ style M stroke:#fff,stroke-width:3px
 trialcustom1:::foobarthejourney
 c1a:::foobarthejourney
 e1f1:::foobarthejourney
+g1:::foobarthejourney
 classDef foobarthejourney stroke:#4DB04D
