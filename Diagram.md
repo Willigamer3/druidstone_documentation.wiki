@@ -1,3 +1,20 @@
+### Legend:
+```mermaid
+  flowchart TD
+    typo1["`**Main/Story Site**`"
+* Mission Name]
+style typo1 stroke:#fff,stroke-width:3px
+typo2["`**Optional/Secondary Site**`"
+* Mission Name]
+typo3@{ shape: hex, label: "**Trial/Puzzle Site**" }
+typo4("`**Mod Site**`"
+* Mission Name)
+typo5@{ shape: trap-b, label: "**Mod Trial/Puzzle Site**" }
+typo4:::foobartypo
+typo5:::foobartypo
+classDef foobartypo stroke:#3A97DE
+```
+***
 ```mermaid
   flowchart TD
     A["`**Dawnstone Meadow**`"
@@ -29,7 +46,7 @@
     d1 line10@--> d1a["`**Smoketop Crag**`"
 * Deathtrap Dungeon
 * Tick Tock]
-    d1 line11@-.-> trialcustom1@{ shape: hex, label: "**Trial of the Mythical Gates**" }
+    d1 line11@-.-> trialcustom1@{ shape: trap-b, label: "**Trial of the Mythical Gates**" }
 
     direction TD
     D line8@==> E["`**Trial'goth Mines**`"
@@ -42,6 +59,8 @@
 
     E line12@==> F["`**The Glistening Cove**`"
 * Seldanna Flowers]
+    e1 & F linecustom3@-.-> e1f1("`**Shatterwood Soak**`"
+* The Prodigy)
 
     F line15@==> G["`**Arken Temple**`"
 * The Arken Temple
@@ -51,7 +70,7 @@
 
     direction TD
     G line16@==> H["`**Ishargo Highlands**`"
-* Icy Death] line17@=== I["`**The Fortress**`"
+* Icy Death] line17@ === I["`**The Fortress**`"
 * Captured
 * The Escape]
     direction LR
@@ -91,23 +110,26 @@ line6@{ curve: stepAfter }
 line7@{ curve: stepAfter }
 line8@{ curve: stepAfter }
 line9@{ curve: stepAfter }
-line10@{ curve: stepAfter }
-line11@{ curve: stepAfter }
-line12@{ curve: stepAfter }
+line10@{ curve: stepBefore }
+line11@{ curve: stepBefore }
+line12@{ curve: stepBefore }
 line13@{ curve: stepAfter }
 line14@{ curve: stepAfter }
 line15@{ curve: stepAfter }
-line16@{ curve: stepAfter }
+line16@{ curve: stepBefore }
 line17@{ curve: stepAfter }
 line18@{ curve: stepAfter }
-line19@{ curve: stepAfter }
+line19@{ curve: stepBefore }
 line20@{ curve: stepAfter }
-line21@{ curve: stepAfter }
+line21@{ curve: stepBefore }
 line22@{ curve: stepAfter }
 line23@{ curve: stepAfter }
-line24@{ curve: stepAfter }
-line25@{ curve: stepAfter }
+line24@{ curve: stepBefore }
+line25@{ curve: stepBefore }
 line26@{ curve: stepAfter }
+
+linecustom3@{ curve: stepAfter }
+
 
 click A callback "#2 Total Ennemies HP: 57 (75 with crysts hps)"
 click a1 callback "Total Ennemies HP: 74 (90 with extra spawns)"
@@ -129,3 +151,28 @@ click J callback "Total Ennemies HP: 124"
 click K callback "Total Ennemies HP: 30 (Battle Brothers)"
 click L callback "Total Ennemies HP: 149"
 click M callback "#1 Total Ennemies HP: 249 ------------#2 Total Ennemies HP: 217 ------------#3 Total Ennemies HP: 200 ------------#4 Total Ennemies HP: ~200 (Consider this as a large NOT accurate average AT ALL; I have included the number of times the final boss recovers hps + her summoning + larves/infector/stalker they respawns, but depending the rng/game battle, you can have way much less total hps or way much more)"
+
+click trialcustom1 callback "------------ Mod: The Journey ------------"
+click c1a callback "------------ Mod: The Journey ------------Total Ennemies HP: --"
+click e1f1 callback "------------ Mod: The Journey ------------Total Ennemies HP: --"
+
+
+
+style A stroke:#fff,stroke-width:3px
+style B stroke:#fff,stroke-width:3px
+style C stroke:#fff,stroke-width:3px
+style D stroke:#fff,stroke-width:3px
+style E stroke:#fff,stroke-width:3px
+style F stroke:#fff,stroke-width:3px
+style G stroke:#fff,stroke-width:3px
+style H stroke:#fff,stroke-width:3px
+style I stroke:#fff,stroke-width:3px
+style J stroke:#fff,stroke-width:3px
+style K stroke:#fff,stroke-width:3px
+style L stroke:#fff,stroke-width:3px
+style M stroke:#fff,stroke-width:3px
+
+trialcustom1:::foobarthejourney
+c1a:::foobarthejourney
+e1f1:::foobarthejourney
+classDef foobarthejourney stroke:#4DB04D
