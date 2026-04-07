@@ -60,12 +60,14 @@ To hook into these, define a function in the level script with a matching name a
 * `on_battle_start(map)` *Called at the start of the battle*
 * `on_battle_end(map, status)` *Called after battle ends. Status is either "victory" or "defeat"*
 * `on_battle_intro(map)` *Called just before the battle starts. Place your intro cinematic here*
-* `on_skip_intro(map)` *Called when the player skips intro by pressing twice. The purpose of the hook is to force the objects on the map (music, static objects, mobs, heroes etc.) into the same state as they are after the intro, without triggering the side-effects of the intro*
+> [!CAUTION]
+> * `on_skip_intro(map)` *Called when the player skips intro by pressing twice. The purpose of the hook is to force the objects on the map (music, static objects, mobs, heroes etc.) into the same state as they are after the intro, without triggering the side-effects of the intro*
+> At the moment, this hook doesn't work and doesn't allow you to trigger skip outro during cinematic/beginning of mission
 * `on_battle_outro(map)` *Called after victory dance. Place your outro cinematic here*
-* `on_skip_outro(map)` *Called when the player skips the outro by pressing twice. The purpose of the hook is to drive the persistent game state into the same as it would be without skipping the outro. Rarely needed*
+* `on_skip_outro(map)` *Called when the player skips the outro by pressing twice. The purpose of the hook is to drive the persistent game state into the same as it would be without skipping the outro. Rarely needed*\
 * `on_init_outro(map)` *Called after the battle, but before the outro starts*
-> [!WARNING]
-> * `on_battle_victory(map, ctx)` *Called when the victory dance begins. Can be used to customize animations etc. Return `true` to prevent the built-in group shot from being shown*\n
+> [!CAUTION]
+> * `on_battle_victory(map, ctx)` *Called when the victory dance begins. Can be used to customize animations etc. Return `true` to prevent the built-in group shot from being shown*\
 > At the moment, this hook doesn't work and doesn't allow you to trigger any event/animations heroes
 * `on_battle_enemy_phase(map)` *Called at the start of the enemy phase*
 * `on_draw_gui(map)` *Called when GUI is rendered during battle. Can be used to draw additional GUI elements*
@@ -94,7 +96,7 @@ To hook into these, define the handler function in the level script and then eit
 * `on_open_chest(mob, chest)` *Called when a chest is opened. Can be used to implement custom chest contents. Return true to cancel normal loot*
 * `on_ai_begin_turn(mob)` *Called before AI activates a mob*
 * `on_ai_end_turn(mob)` *Called after AI has finished activating a mob*
-> [!WARNING]
+> [!CAUTION]
 > * `on_attack_hit(attacker, target, dmg, dmg_flags)` *Called after resolving a melee/ranged attack. Not called if the target died*\
 > At the moment, this hook doesn't work and doesn't allow you to uses any hit event mobs/objects
 * `on_attempt_move_to(mob, obj, dir)` *Called before mob tries to move to a space occupied by an object. The callback may return `false` to cancel the move*
