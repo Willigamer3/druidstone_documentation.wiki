@@ -61,7 +61,7 @@ To hook into these, define a function in the level script with a matching name a
 * `on_battle_end(map, status)` *Called after battle ends. Status is either "victory" or "defeat"*
 * `on_battle_intro(map)` *Called just before the battle starts. Place your intro cinematic here*
 > [!CAUTION]
-> * `on_skip_intro(map)` *Called when the player skips intro by pressing twice. The purpose of the hook is to force the objects on the map (music, static objects, mobs, heroes etc.) into the same state as they are after the intro, without triggering the side-effects of the intro*
+> * `on_skip_intro(map)` *Called when the player skips intro by pressing twice. The purpose of the hook is to force the objects on the map (music, static objects, mobs, heroes etc.) into the same state as they are after the intro, without triggering the side-effects of the intro*\
 > At the moment, this hook doesn't work and doesn't allow you to trigger skip outro during cinematic/beginning of mission
 * `on_battle_outro(map)` *Called after victory dance. Place your outro cinematic here*
 * `on_skip_outro(map)` *Called when the player skips the outro by pressing twice. The purpose of the hook is to drive the persistent game state into the same as it would be without skipping the outro. Rarely needed*\
