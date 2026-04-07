@@ -61,13 +61,14 @@ classDef foobartypo stroke:#3A97DE
 * Seldanna Flowers]
     e1 & F linecustom3@-.-> e1f1("`**Shatterwood Soak**`"
 * The Prodigy)
+    F linecustom4@-.-> trialcustom2@{ shape: trap-b, label: "**Trial of the Rolling Stone**" }
 
     F line13@==> G["`**Arken Temple**`"
 * The Arken Temple
 * Ritual of the Moon]
     direction LR
     G line14@--> trial3@{ shape: hex, label: "**Trial of Fire**" }
-    G linecustom4@-.-> g1("`**Millerlow Valley**`"
+    G linecustom5@-.-> g1("`**Millerlow Valley**`"
 * Prohibited Notes)
 
     direction TD
@@ -85,13 +86,23 @@ classDef foobartypo stroke:#3A97DE
     direction TD
     I line20@==> J["`**Sanctuary**`"
 * Battle of the Sanctuary]
+    direction LR
+    J linecustom8@-.-> j1("`**Pilgrim's Path**`"
+* Ancient Corridor)
 
+    direction TD
     J line21@==> K["`**Niederdorf Mansion**`"
 * Niederdorf Mansion
 * Asylum
 * Battle of Brothers]
     direction LR
     K line22@--> trial5@{ shape: hex, label: "**Trial of the Illumentalist**" }
+    i1a & K linecustom6@-.-> k1("`**Outpost**`"
+* Confession) linecustom7@ === k1a("`**Cult’s Bastion**`"
+* The Crimson Gate
+* Mad Eye's Revenge
+* Way Out
+* The Rebirth)
 
     direction TD
     K line23@==> L["`**Monastery of Plurality**`"
@@ -102,6 +113,31 @@ classDef foobartypo stroke:#3A97DE
 * The Black-hooded Man
 * The Void
 * Zero Seed]
+
+    direction LR
+    j1 linecustom9@-.-> corruptaby1("`**Infected Valley**`"
+* The Abandoned Camp)
+corruptaby1 linecustom10@-.-> corruptaby2("`**Cave of Nameless**`"
+* Lost Treasures
+* Devotion to Darkness)
+corruptaby1 linecustom11@-.-> corruptaby3("`**Bog of Brudersay**`"
+* The Ancient Relic)
+corruptaby1 linecustom12@-.-> corruptaby4("`**Ruinstone**`"
+* The Ritual of the Stone)
+corruptaby1 linecustom13@-.-> corruptaby5("`**Ikraetheion**`"
+* The Silent Courtyard
+* The Forgotten Walls
+* The Altas)
+corruptaby2 linecustom14@-.-> corruptaby6("`**Restmeadow Manor**`"
+* Gloomy Questions
+* Illusions Deprived
+* The Height of Failure
+* The Misunderstood Purpose
+* Call me Fear !)
+corruptaby6 linecustom15@-.-> corruptaby2 
+corruptaby1 linecustom16@-.-> trialcustom3@{ shape: trap-b, label: "**Trial of Floors**" }
+    direction TD
+
 
 line1@{ curve: stepAfter }
 line2@{ curve: stepAfter }
@@ -132,6 +168,18 @@ linecustom1@{ curve: stepAfter }
 linecustom2@{ curve: stepBefore }
 linecustom3@{ curve: stepAfter }
 linecustom4@{ curve: stepAfter }
+linecustom5@{ curve: stepAfter }
+linecustom6@{ curve: stepBefore }
+linecustom7@{ curve: stepAfter }
+linecustom8@{ curve: stepAfter }
+linecustom9@{ curve: stepAfter }
+linecustom10@{ curve: stepAfter }
+linecustom11@{ curve: stepAfter }
+linecustom12@{ curve: stepAfter }
+linecustom13@{ curve: stepAfter }
+linecustom14@{ curve: stepAfter }
+linecustom15@{ curve: stepAfter }
+linecustom16@{ curve: stepAfter }
 
 
 click A callback "#2 Total Ennemies HP: 57 (75 with crysts hps)"
@@ -156,10 +204,19 @@ click L callback "Total Ennemies HP: 149"
 click M callback "#1 Total Ennemies HP: 249 ------------#2 Total Ennemies HP: 217 ------------#3 Total Ennemies HP: 200 ------------#4 Total Ennemies HP: ~200 (Consider this as a large NOT accurate average AT ALL; I have included the number of times the final boss recovers hps + her summoning + larves/infector/stalker they respawns, but depending the rng/game battle, you can have way much less total hps or way much more)"
 
 click trialcustom1 callback "------------ Mod: The Journey ------------"
+click trialcustom2 callback "------------ Mod: The Journey ------------"
 click c1a callback "------------ Mod: The Journey ------------Total Ennemies HP: --"
 click e1f1 callback "------------ Mod: The Journey ------------Total Ennemies HP: --"
 click g1 callback "------------ Mod: The Journey ------------Total Ennemies HP: --"
-
+click k1 callback "---------- Mod: Whispers Flame ---------Total Ennemies HP: --"
+click k1a callback "---------- Mod: Whispers Flame ---------Total Ennemies HP: --"
+click j1 callback "---------- Mod: Corrupt Abyss ----------Total Ennemies HP: --"
+click corruptaby1 callback "---------- Mod: Corrupt Abyss ----------Total Ennemies HP: --"
+click corruptaby2 callback "---------- Mod: Corrupt Abyss ----------Total Ennemies HP: --"
+click corruptaby3 callback "---------- Mod: Corrupt Abyss ----------Total Ennemies HP: --"
+click corruptaby4 callback "---------- Mod: Corrupt Abyss ----------Total Ennemies HP: --"
+click corruptaby5 callback "---------- Mod: Corrupt Abyss ----------Total Ennemies HP: --"
+click corruptaby6 callback "---------- Mod: Corrupt Abyss ----------Total Ennemies HP: --"
 
 
 style A stroke:#fff,stroke-width:3px
@@ -177,7 +234,20 @@ style L stroke:#fff,stroke-width:3px
 style M stroke:#fff,stroke-width:3px
 
 trialcustom1:::foobarthejourney
+trialcustom2:::foobarthejourney
 c1a:::foobarthejourney
 e1f1:::foobarthejourney
 g1:::foobarthejourney
 classDef foobarthejourney stroke:#4DB04D
+k1:::foobarwhispersflame
+k1a:::foobarwhispersflame
+classDef foobarwhispersflame stroke:#E30000
+j1:::foobarcorruptabyss
+corruptaby1:::foobarcorruptabyss
+corruptaby2:::foobarcorruptabyss
+corruptaby3:::foobarcorruptabyss
+corruptaby4:::foobarcorruptabyss
+corruptaby5:::foobarcorruptabyss
+corruptaby6:::foobarcorruptabyss
+trialcustom3:::foobarcorruptabyss
+classDef foobarcorruptabyss stroke:#DF00E3
