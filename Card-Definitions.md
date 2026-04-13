@@ -16,7 +16,7 @@ The cards in Druidstone are interface elements within a vast set of features for
 * **icon_texture**: *(optional) filename of the icon atlas. Icons are 75×75 and the width and height of the atlas must be multiple of icon size*
 > [!IMPORTANT]
 > Use the `load_texture()` source code to enable the icon to be displayed: E.g. `load_texture("mod_data/textures/your_atlas_items.png", "rgba8")`
-* **flags**: *view Item Flags (IF)*
+* **flags**: *view [Item Flags (IF)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#item)*
 * **powers**: *(optional) view Power Def*
 * **description**: *(optional) basic description when you see the card*
 * **description_focused**: *(optional) new special description below when you use "Focus" action*
@@ -44,9 +44,9 @@ Abilities are a variety of actions, which may include attacks, healing, buffs, m
 * **require_ranged_weapon**: *(optional) true or false*
 * **cooldown**: *(optional) increases the rate of use (per round)*
 * **damage_modifier**: *(optional) increases one time the initial attack*
-* **inflict**: *(optional) view Conditions (C)*
-* **damage_type**: *(optional) view Damage Types (DT)*
-* **damage_flags**: *(optional) view Damage Flags (DF)*
+* **inflict**: *(optional) view [Conditions (C)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition)*
+* **damage_type**: *(optional) view [Damage Types (DT)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage-types)*
+* **damage_flags**: *(optional) view [Damage Flags (DF)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage)*
 * **duration**: *(optional) increases the effect duration (per round)*
 * **projectile_type**: *(optional) define spell/object to throw*
 * **attack_sound**: *(optional) "swing" or "throw" or "bow" or "hand_crossbow" or "$default" (often for basic attack)*
@@ -63,7 +63,7 @@ Weapons are equipped in the left and right hand slots of your inventory; some we
 > [!IMPORTANT]
 > If you have a ranged melee weapon such like a spear, use the item flag `IF_SPEAR` instead
 * **weapon_type**: *"melee" or "ranged"*
-* **damage_type**: *view Damage Types (DT)*
+* **damage_type**: *view [Damage Types (DT)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage-types)*
 * **anim_set**: *1 = light weapon anim, 2 = staff anim, 3 = bow anim, 4 = heavy weapon anim, 5 = crossbow anim?, 6 = spear anim*
 * **attack_sound**: *"swing" or "throw" or "bow" or "hand_crossbow" or "$default" (often for basic attack)*
 * **price**: *purchase of the item from the merchant*
@@ -87,8 +87,8 @@ They take up the accessory slot in the inventory.
 Consumable items are usually found in chests or are used for quests. They don't have specific slots in the inventory as they can only be used during battle.
 * **damage**: *(optional) define power attack if needed*
 * **range**: *(optional) define range of use if needed (per square)*
-* **damage_type**: *(optional) view Damage Types (DT)*
-* **damage_flags**: *(optional) view Damage Flags (DF)*
+* **damage_type**: *(optional) view [Damage Types (DT)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage-types)*
+* **damage_flags**: *(optional) view [Damage Flags (DF)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage)*
 
 ***
 ## Power Def
@@ -101,7 +101,7 @@ Modding custom cards also allows you to create your own effects and abilities by
 * **leech_kill**: *(optional) heals when you kill an enemy*
 * **leech**: *(optional) heals when you hit an enemy*
 * **tooltip**: *(optional) "%card" or description*
-* **damage_flags**: *(optional) view Damage Flags (DF)*
+* **damage_flags**: *(optional) view [Damage Flags (DF)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage)*
 ```ruby
 -- venom_edge weapon source code
 powers = {{ id = "extra_poison_damage", name = "Poisoned: +1 damage", cost = 0, tooltip = "Deal +1 damage with melee attack if the target is poisoned." }},
@@ -121,9 +121,9 @@ powers = {{ id = "extra_poison_damage", name = "Poisoned: +1 damage", cost = 0, 
 * `power_equip_ability(string, gem_value)` *add a new effect to use*
 * `power_add_uses(string, number, gem_value)` *increases the number of an effect*
 * `power_add_uses_per_gem(value)` *ability increases per gems spent (can be nil)*
-* `power_inflict(flags, gem_value)` *view Conditions (C), inflicts a condition on an enemy*
-* `power_immunity(flags, gem_value)` *view Conditions (C), makes a character immune to a condition*
-* `power_affinity(flags, string, gem_value)` *view Damage Types (DT), string = "resist" or "weak" or "immune", changes the resistance of the hero*
+* `power_inflict(flags, gem_value)` *view [Conditions (C)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition), inflicts a condition on an enemy*
+* `power_immunity(flags, gem_value)` *view [Conditions (C)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition), makes a character immune to a condition*
+* `power_affinity(flags, string, gem_value)` *view [Damage Types (DT)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage-types), string = "resist" or "weak" or "immune", changes the resistance of the hero*
 * `power_duration_bonus(value, gem_value)` *increases the duration of the effect*
 * `power_name(string, string)` *first string = power effect, second string = name-description-effect*
 > [!NOTE]
