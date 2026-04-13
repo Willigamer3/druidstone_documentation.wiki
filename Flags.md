@@ -6,6 +6,16 @@ Flags category lists :
 * [Item](#item)
 * [Target](#target)
 * [Even More Target](#even-more-target)
+* [Damage](#damage)
+* [Damage Types](#damage-types)
+* [Astar](#astar)
+* [Move](#move)
+* [Ignore](#ignore)
+* [Say Line](#say-line)
+* [Trigger](#trigger)
+* [Spawn](#spawn)
+* [Spawner Group](#spawner-group)
+* [Condition](#condition)
 
 ***
 ## Level
@@ -185,3 +195,169 @@ Flags category lists :
 | TARGET2_NO_MULTIPLE_MARKERS | Don't add markers in squares that already have markers |
 | TARGET2_DONT_PLACE_MARKER | Don't add map marker to selected square |
 | TARGET2_DISABLE_BUTTON | Disable "Attack" button in the use item dialog |
+
+## Damage
+| DAMAGE FLAG | DESCRIPTION |
+| ------------- | ------------- |
+| DF_CRITICAL | Not in use |
+| DF_DELAY_DEATH | Don't kill mobs immediately, instead add killed mobs into queue for mass kill effects |
+| DF_TIMESTAMP | Check mob timestamp (filters duplicates when AoEs target large mobs) |
+| DF_NO_LOOT | No loot given if the target dies (e.g. AI destroys forest willows) |
+| DF_NO_DAMAGE_SOUND | Don't play an object specific sound when hit |
+| DF_NO_HIT_ANIM | Do not play hit anims for the target |
+| DF_NO_DIE_ANIM | Do not play die anims for the target |
+| DF_NO_DAMAGE_TEXT | Do not show damage text |
+| DF_NO_HIT_EFFECT | Do not show hit particles |
+| DF_NO_DEATH_EFFECT | Do not show death particles |
+| DF_RANGED | Attack type 'ranged' (bow, throwing knives, etc.), attack type is 'melee' if DF_RANGED or DF_MAGIC is not set |
+| DF_MAGIC | Attack type 'magic' (fire, ice, etc.) |
+| DF_PIERCE_ARMOR | Damage pierces through armor and protect spell (but not full protect!) |
+| DF_INFLICT_ALWAYS | Inflict condition even if the attack did not deal any damage (for centipede poison attack) |
+| DF_NO_DELAY_MELEE | Don't delay in melee_attack() |
+| DF_KNOCKBACK | Knockback the target after hit |
+| DF_LAVA | Damage comes from falling into lava pit |
+| DF_NO_SPAWN_ON_DEATH | Do not spawn corpses etc. |
+| DF_SWEEP | Attack mobs on the left and right side of the target |
+| DF_EXTRA_POISON_DAMAGE | Target suffers 1 extra damage if it's poisoned (for venom edge) |
+
+## Damage Types
+| DAMAGE TYPE | DESCRIPTION |
+| ------------- | ------------- |
+| DT_PHYSICAL | ??? |
+| DT_FIRE | ??? |
+| DT_LIGHTNING | ??? |
+| DT_COLD | ??? |
+| DT_ACID | ??? |
+| DT_WATER | ??? |
+| DT_CURE| ??? |
+
+## Astar
+| ASTAR FLAG | DESCRIPTION |
+| ------------- | ------------- |
+| ASTAR_ADJACENT | Find path to adjacent cell of target |
+| ASTAR_PARTIAL | Return partial (shortest) path if path to target could not be found |
+| ASTAR_DISTANCE | Return only the distance to target instead of path. This is a bit dangerous, as it returns the number of steps instead of the number of moves the path takes |
+| ASTAR_IGNORE_TARGET | Ignore blocked status of target cell |
+| ASTAR_IGNORE_ALLIES| Find paths through allies |
+| ASTAR_IGNORE_ENEMIES | Find paths through enemies |
+| ASTAR_IGNORE_NEUTRALS | Find paths through netrals |
+| ASTAR_IGNORE_AI_DESTROYABLES | Find paths through destroyable objects (with a higher cost, though) |
+| ASTAR_IGNORE_MOVE_COSTS | Ignore terrain move costs |
+| ASTAR_IGNORE_INTERACT_THROUGH_EDGES | This is used by find_path_for_hero - choose target should never (?) allow going through edges |
+| ASTAR_IGNORE_MOBS | ASTAR_IGNORE_ALLIES & ASTAR_IGNORE_ENEMIES flags require a mob to be passed in to find_path(), this one works without a mob |
+| ASTAR_IGNORE_THINGS | ??? |
+| ASTAR_IGNORE_HAZARDS | ??? |
+| ASTAR_BLOCK_UNEXPLORED | Treat squares that do not have CF_KNOWN flag set as blockers |
+| ASTAR_REVERSE | Return the path reversed |
+| ASTAR_AVOID_OPPORTUNITY_ATTACKS | ??? |
+| ASTAR_IGNORE_LAST_MOVE_COST | ??? |
+| ASTAR_AVOID_DANGER | Avoid cells marker with CF_DANGER |
+
+## Move
+*Flags for push_mob() and update_mob_movement() are:*
+| MOVE FLAG | DESCRIPTION |
+| ------------- | ------------- |
+| MOVE_IGNORE_BLOCKING | Ignores all blocking when moving |
+| MOVE_STARTING | Move is just starting; use start animations if available |
+| MOVE_ENDING | Move is ending; do not allow overshooting and make it possible to detect whether mob is still going to move |
+| MOVE_SILENT | ??? |
+| MOVE_NO_OPPORTUNITY_ATTACKS | Do not provoke opportunity attacks when moving |
+| MOVE_NO_GUARDING | Do not provoke guarding when moving |
+| MOVE_SLIDE | Don't play movement animations, just slide the mob to place (for knockback etc.) |
+| MOVE_WALK | Don't run, walk |
+| MOVE_KNOCKBACK | Knockbacking ignores pits, etc. |
+| MOVE_IGNORE_HAZARDS | Do not let hazards such as caltrops block the movement |
+
+## Ignore
+| IGNORE FLAG | DESCRIPTION |
+| ------------- | ------------- |
+| IGNORE_MOBS_GOOD | Ignore the mobs on the heroes' side |
+| IGNORE_MOBS_EVIL | Ignore the mobs on the enemies' side |
+| IGNORE_MOBS_NEUTRAL | Ignore neutral mobs |
+| IGNORE_THINGS | Ignore things, e.g. chests, exploding barrels, crates etc. |
+| IGNORE_MOVE_COSTS | Ignore costs of moving |
+| IGNORE_MOBS | Ignore mobs |
+
+## Say Line
+*Flags for say_line() and say_line_async() are:*
+| SAY_LINE FLAG | DESCRIPTION |
+| ------------- | ------------- |
+| SAY_LINE_NO_ARROW | Do not draw an arrow below or above the dialog |
+| SAY_LINE_NO_NAME | Do not draw the hero's name |
+| SAY_LINE_FLIP_X | Flip the dialog box horizontally |
+| SAY_LINE_FLIP_Y | Flip the dialog box vertically |
+| SAY_LINE_IMMEDIATE | Say the whole text immediately |
+| SAY_LINE_SAMPLE_HEAD | Samples head position on first frame and keeps the bubble there |
+| SAY_LINE_DISABLE_OPT1 | Disable dialogue option 1 |
+| SAY_LINE_DISABLE_OPT2 | Disable dialogue option 2 |
+| SAY_LINE_DISABLE_OPT3 | Disable dialogue option 3 |
+| SAY_LINE_DISABLE_OPT4 | Disable dialogue option 4 |
+| SAY_LINE_NO_FOCUS | Don't focus camera |
+
+## Trigger
+| TRIGGER FLAG | DESCRIPTION |
+| ------------- | ------------- |
+| TRIGGER_WALKING | Trigger the object when a mob walks on it |
+| TRIGGER_FLYING | Trigger the object when a mob flies on it |
+| TRIGGER_DEAD | Trigger the object even when the mob is dead |
+
+## Spawn
+*Flags for spawn() are:*
+| SPAWN FLAG | DESCRIPTION |
+| ------------- | ------------- |
+| SPAWN_DONT_TRIGGER_ON_SPAWN | Don't trigger on_spawn callback when spawning the object |
+| SPAWN_DONT_SAMPLE_HEIGHT | Don't sample heightmap when determining the world space position for the object |
+| SPAWN_ATTACHMENT | For weapons etc., don't generate id & add object to map |
+| SPAWN_SILENT | Do not play spawn_sound when spawning |
+
+## Spawner Group
+| SPAWNER FLAG | DESCRIPTION |
+| ------------- | ------------- |
+| SPAWNER_FOCUS_CAMERA | The camera is focused to each spawner in the spawn group |
+| SPAWNER_DESTROY_SELF | The spawner self-destructs after spawning |
+| SPAWNER_NO_DELAY | Don't delay after spawning |
+| SPAWNER_NO_EFFECTS | Don't use spawn effects |
+| SPAWNER_NO_WAIT_SPAWNFX | Don't block for the duration of the spawn FX |
+
+## Condition
+| CONDITION ID | IMMUNITY ID | DESCRIPTION  |
+| ------------- | ------------- | ------------- |
+| C_POISON | IMMUNE_POISON | Incoming damage is increased by 1. End when recovers health (duration has no effect) |
+| C_INVISIBILITY | IMMUNE_INVISIBILITY | Cannot be targeted by ennemies and does not perform opportunity attacks. End in X round or when the creature performs an offensive action |
+| C_FREEZE | IMMUNE_FREEZE | Cannot move or take action. End in X round |
+| C_BURN | IMMUNE_BURN | Suffer 1 fire damage at the start of each round. End in X round (2 round by default) |
+| C_CHARGED | IMMUNE_CHARGED | Gains an extra action point at the start of each round. End in X round (1 round by default) |
+| C_PROTECT | IMMUNE_PROTECT | +2 bonus to armor. End in X round (1 round by default) |
+| C_PROTECT_FULL | IMMUNE_PROTECT_FULL | All damage taken is reduced to zero End in X round |
+| C_SLEEP | IMMUNE_SLEEP | Cannot take any action. End in X round or when damaged (1 round by default) |
+| C_FOCUS | IMMUNE_FOCUS | The next spell cast is more potent (duration has no effect ; Can be used one time) |
+| C_CONFUSED | IMMUNE_CONFUSED | Cannot be controlled and take random actions on its turn. End in X round (2 round by default) |
+| C_SLOWED | IMMUNE_SLOWED | Movement speed is reduced to 2. End in X round (1 round by default) |
+| C_RALLIED | IMMUNE_RALLIED | Used for dark_knight mob ; +1 bonus to damage. Ends when the last Dark Knight is killed (duration has no effect) |
+| C_GUARDING  | IMMUNE_GUARDING | +1 bonus to armor and automatically performs a melee attack against the first enemy moving to an adjacent square (duration has no effect ; works only when the mob end his turn) |
+| C_DODGING | IMMUNE_DODGING | Next attack against the creature misses |
+| C_BLEEDING | IMMUNE_BLEEDING | Suffer 1 damage at the start of each round (Not affected by armor). End in X round (1 round by default) |
+| C_STUNNED | IMMUNE_STUNNED | Cannot use abilities. End in X round |
+| C_ENRAGED | IMMUNE_ENRAGED | Used for eoten mob ; Gains Speed +2 and an extra action point each round. End in X round (2 round by default) |
+| C_PHASED_OUT | IMMUNE_PHASED_OUT | Used for stalker mob ; Can only be targeted and damaged with melee attacks from an adjacent square. Ends when damaged  |
+| C_GRADUAL_PETRIFY | X | Gradually turning into stone. The creature is completely petrified in X round (automatically petrified if duration isn't defined) |
+| C_PETRIFIED | IMMUNE_PETRIFY | Cannot act. The creature is destroyed if it receives any damage |
+| C_STRENGTHENED | IMMUNE_STRENGTHENED | +1 bonus to damage. End in X round (2 round by default) |
+| C_STOPPED | IMMUNE_STOPPED | Cannot move, attack or react in any way. End in X round (1 round by default) |
+| C_DAZED | IMMUNE_DAZED | 50% chance to miss with attacks and can not perform opportunity attacks. End in X round |
+| C_WEAKENED | IMMUNE_WEAKENED | -1 penalty to damage. Lasts until the end of the battle (duration has no effect) |
+| C_POSSESSED | IMMUNE_POSSESSED | Controlled by its possessor. End in X round (2 round by default) |
+| C_SHIELDED | IMMUNE_SHIELDED | Block next X sources of damage (2 sources by default) |
+| C_REGENERATE | IMMUNE_REGENERATE | Recovers 1 health at the start of each round. Lasts until the end of battle |
+| C_DISEASED | IMMUNE_DISEASED | Cannot recover health by any means. End in X round (2 round by default) |
+| C_POWER_ATTACK | IMMUNE_POWER_ATTACK | +1 bonus to damage with next melee or ranged attack (duration has no effect) |
+| C_CHARMED | IMMUNE_CHARMED | Used for siren mob ; Can't attack its charmer or any of its kind. End when damaged (duration has no effect) |
+| C_COMMANDED | IMMUNE_COMMANDED | Used for skeleton_boss mob ; Receives +2 bonus to health. Ends when the last Skeleton Boss is killed |
+| C_SUFFOCATING | IMMUNE_SUFFOCATING | Used for siren mob ; Cannot cast spells and receives 1 damage at the start of each round. End in X round (1 round by default) |
+| C_DEFENDED | IMMUNE_DEFENDED | leonhard passive ; Receives +1 armor bonus from an adjacent ally with the Defender ability |
+| C_GUARDED | IMMUNE_GUARDED | Receives +1 armor bonus from an adjacent guarding ally |
+| C_IMMOBILIZED | IMMUNE_IMMOBILIZED | Movement speed is reduced to 0. End in X round |
+| C_DEFENDING | IMMUNE_DEFENDING | Used for sorceress_true_form ; Retaliates when attacked (duration has no effect ; It's seems doesn't work?) |
+| C_OILED | IMMUNE_OILED | Suffer 2 extra damage from fire. Ends when damaged by fire (duration has no effect) |
+| C_LEECH_FOREST | IMMUNE_LEECH_FOREST | Used for sorceress_true_form ; Recovers 5-8-10 healths at the start of enemy turn |
+| X | IMMUNE_ALL | The mob is immune to all conditions (used for mob like wasp_nest for example) |
