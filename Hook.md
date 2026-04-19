@@ -128,7 +128,7 @@ To hook into these, define the handler function in the level script and then eit
 > [!NOTE]
 > The ctx object has methods the hook can use:
 > * `ctx.title(text)`
-> * `ctx.bullet_text(text)`
+> * `ctx.bullet_text(text, color)`
 > * `ctx.lore_text(text)`
 * `on_anim_event(obj, event_name)` *Called when an animation event is triggered*
 * `on_anim_finished(obj, anim_state_name)` *Called when an animation is played to the end*
