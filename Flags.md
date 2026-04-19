@@ -69,11 +69,14 @@ Flags category lists :
 | F_HARD_BLOCKER | Prevent diagonal movement through the square occupied by the object. Does not apply for free-transformed objects |
 | F_PLACE_EDGE_BLOCKER | Block the edge of the square occupied by the object. Typically combined with snap_to = "edge" |
 | F_PLACE_CORNER_BLOCKER  | Block the corner of the square occupied by the object. Typically combined with snap_to = "vertex" |
+| F_AI_DESTROYABLE| ??? |
 | F_HIDE_CLOSEUP | The object is hidden during close-up camera if it is located between the camera and the heroes |
 | F_SECRET | The object is a secret, i.e. no tooltips etc. are shown for it |
 | F_NO_REDIRECT | Do not redirect to higher priority (i.e. interactive) objects when picking targets with mouse and ray casting |
 | F_SPAWNER_EXACT_LOCATION | Spawner only spawns in it's own square. If the square is blocked, nothing is spawned |
 | F_SPAWNER_SILENT | Disable default spawn sounds when spawning |
+| F_THUMBNAIL_ALWAYS| ??? |
+| F_THUMBNAIL_NEVER | ??? |
 | F_NO_SILHOUETTE | Do not draw mesh outlines for the object when obstructed / hovered / in tactical mode |
 | F_NO_REFLECTION | Optimization: do not render the object when rendering the reflection plane |
 | F_BLOCK_HAZARD | The object is hazardous and AI should avoid it if possible. E.g. caltrops |
