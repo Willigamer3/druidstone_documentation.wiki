@@ -12,6 +12,7 @@ Flags category lists :
 * [Move](#move)
 * [Ignore](#ignore)
 * [Say Line](#say-line)
+* [Color](#color)
 * [Trigger](#trigger)
 * [Spawn](#spawn)
 * [Spawner Group](#spawner-group)
@@ -296,6 +297,18 @@ Flags category lists :
 | SAY_LINE_DISABLE_OPT3 | Disable dialogue option 3 |
 | SAY_LINE_DISABLE_OPT4 | Disable dialogue option 4 |
 | SAY_LINE_NO_FOCUS | Don't focus camera |
+
+## Color
+| COLOR FLAG | DESCRIPTION |
+| ------------- | ------------- |
+| COLOR_WHITE | ??? |
+| COLOR_BLACK | ??? |
+| COLOR_RED | ??? |
+| COLOR_BLUE | ??? |
+| COLOR_YELLOW | ??? |
+| COLOR_GREEN | ??? |
+| COLOR_PURPLE | ??? |
+| COLOR_TEXT_ACTION | ??? |
 
 ## Trigger
 | TRIGGER FLAG | DESCRIPTION |
