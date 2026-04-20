@@ -299,6 +299,7 @@ Flags category lists :
 | SAY_LINE_NO_FOCUS | Don't focus camera |
 
 ## Color
+*You can use colour codes instead of hexadecimal values, but use a hexadecimal value if you want more specific colours. Flags for say_line(), say_line_async() and all the ctx hooks and GUI like confirm_use_item(), add_damage_text(), add_damage_text2(), image_button(), slider(), text_button(), fade(), fade_async() and reset_fade().*
 | COLOR FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | COLOR_WHITE | ??? |
