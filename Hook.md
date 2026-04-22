@@ -1,7 +1,7 @@
 Hooks category lists :
 * [Map World](#map-world-hooks)
 * [Level](#level-hooks)
-* [Object](#object-hooks)
+* [Object](#objectmob-hooks)
 
 ***
 ## Map World Hooks
