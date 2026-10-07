@@ -180,6 +180,7 @@ end
 * `is_mission_completed(mission_name)` *???*
 * `is_mission_completed2(mission_name, difficulty)` *???*
 * `is_mission_locked(mission_name)` *???*
+* `mark_completed_objectives(map)` *???*
 * `request_end_battle(status, end_flags)` *???*
 * `request_unlock_mission(mission_name)` *???*
 * `show_mission_briefing_dialog(ctx, site)` *???*
