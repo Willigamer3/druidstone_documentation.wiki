@@ -20,6 +20,7 @@ Flags category lists :
 
 ***
 ## Level
+Flags for get_game_flag() and set_game_flag() are:
 | MAP FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | M_OVERWORLD | ??? |
