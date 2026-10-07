@@ -45,6 +45,7 @@ Flags category lists :
 | M_NO_REEQUIP | ??? |
 
 ## Object
+*Flags for clear_flag(), get_flag() and set_flag() are:*
 | OBJECT FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | F_ACTIVATED  | Set when an interactive object like "lever" has been activated |
@@ -83,6 +84,7 @@ Flags category lists :
 | F_BLOCK_HAZARD | The object is hazardous and AI should avoid it if possible. E.g. caltrops |
 
 ## Mob
+*Flags for clear_mob_flag(), get_mob_flag(), set_mob_flag() and kill_mob() are:*
 | MOB FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | MF_IMMUNE_GOLDSMITH_APRON | Mob already attacked a hero with goldsmith's apron so don't drop more gold |
@@ -129,6 +131,7 @@ Flags category lists :
 | AI_IMMOBILE | ??? |
 
 ## Item
+*Flags for found_item_type() are:*
 | ITEM FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | IF_CONSUMABLE | Spend the item from inventory when it is used |
@@ -201,6 +204,7 @@ Flags category lists :
 | TARGET2_DISABLE_BUTTON | Disable "Attack" button in the use item dialog |
 
 ## Damage
+*Flags for knockback_mob() and knockback_mobs() are:*
 | DAMAGE FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | DF_CRITICAL | Not in use |
@@ -283,7 +287,7 @@ Flags category lists :
 | IGNORE_MOBS | Ignore mobs |
 
 ## Say Line
-*Flags for say_line() and say_line_async() are:*
+*Flags for `say_line()` and `say_line_async()` are:*
 | SAY_LINE FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | SAY_LINE_NO_ARROW | Do not draw an arrow below or above the dialog |
