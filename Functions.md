@@ -129,8 +129,11 @@ end
 
 ## Game State
 
+* `apply_darkness_to_map(map, animated, switch_music)` *???*
+* `clear_darkness_from_map(map, animated)` *???*
 * `clear_game_flag(flag)` *???*
 * `clear_story_event(flag)` *???*
+* `fade_room(map, room, show)` *???*
 * `find_persistent_hero_state(name)` *???*
 * `gain_xp(hero_state, amount)` *???*
 * `get_enabled_hero_count()` *???*
@@ -140,6 +143,8 @@ end
 * `get_story_event(flag)` *???*
 * `get_total_ability_uses(hero_state, ability_name, add_power_bonuses)` *???*
 * `get_xp_for_next_level(current_level)` *???*
+* `reveal_map(map, show)` *???*
+* `reveal_room(map, room_number, show)` *???*
 * `set_game_flag(flag)` *???*
 * `set_registry(key)` *Stores a value to a persistent hashmap. Useful for storing mod specific state to savegames.*
 > [!NOTE]
