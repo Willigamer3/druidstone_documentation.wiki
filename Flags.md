@@ -23,26 +23,26 @@ Flags category lists :
 | MAP FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | M_OVERWORLD | ??? |
-| M_DARKNESS | ??? |
-| M_NONCOMBAT_ENCOUNTER | ??? |
-| M_ALLOW_LEAVING | ??? |
+| M_DARKNESS | Adds the darker ambient atmosphere to the level (doesn't add any fog or darkness plants to the map, doesn't change the music as well). Used often when Cancer appears |
+| M_NONCOMBAT_ENCOUNTER | Removes the heroes action panels and end-turn button. You can't attack or hit targets, but you can endless walk and perform actions without any actions and movements points. Use this for your puzzle level |
+| M_ALLOW_LEAVING | Displays a button at the top that allows you to leave the level. COMMON ISSUE: you need to enabled 'M_NONCOMBAT_ENCOUNTER' to show the button |
 | M_NO_ABORTING | ??? |
-| M_DYNAMIC_FOG | ??? |
-| M_DISABLE_ACTION_PANEL | ??? |
-| M_DISABLE_OBJECTIVES | ??? |
-| M_RESTART_BUTTON | ??? |
+| M_DYNAMIC_FOG | Fill the level in full of darkness, leaving the active hero as the only source of light. i.e like Mansion maze level |
+| M_DISABLE_ACTION_PANEL | Remove heroes interfaces, their action panels. You can't attack or hit targets, but you can end-turn rounds, walk and perform actions with actions and movements points. |
+| M_DISABLE_OBJECTIVES | Hide the Objectives interface |
+| M_RESTART_BUTTON | Displays a button at the top that allows you to restart the level (the level and functions are fully reset, only 'GameMode' aren't affected). Use this for your puzzle level. COMMON ISSUE: it causes the editor to lock up by generating a game for you once you’ve clicked the button; You need to leave and restart the game to access to the editor. |
 | M_DISABLE_FOG_OF_WAR | ??? |
-| M_DEPTH_OF_FIELD | ??? |
-| M_NO_VICTORY | ??? |
-| M_SLOW_TIME | ??? |
-| M_NO_AUTOSAVE | ??? |
-| M_DISABLE_ALT | ??? |
+| M_DEPTH_OF_FIELD | Create a blur effect based on the distance of objects from the camera. As far as is generally known, only the level titlescreen uses this blur effect. COMMON ISSUE: doesn't work properly on editor |
+| M_NO_VICTORY | Prevents the victory or defeat text, hero victory animations and the music at the end of the battle and instead create a black fade out. Use this for your interlude/cinematic level |
+| M_SLOW_TIME | Slows down the gameplay speed value, including animations, movement and camera zooming. Heroes can no longer move, and creates a special rule message box. Resets at the end of the turn |
+| M_NO_AUTOSAVE | Prevents automatic saving at the start of a level/battle |
+| M_DISABLE_ALT | Prevents the Alt key from being used to display the additional-level interfaces |
 | M_NO_FOG_CLOSE_UP | ??? |
 | M_STIRLING_SOMMONED | ??? |
 | M_REWIND_AVAILABLE | ??? |
-| M_AI_PRESERVE_BARRELS | ??? |
-| M_NO_VICTORY_TEXT | ??? |
-| M_NO_REEQUIP | ??? |
+| M_AI_PRESERVE_BARRELS | Prevents AIs targets your heroes if they’re close to an explosive barrel (to be honest, I’ve never actually been able to test this properly) |
+| M_NO_VICTORY_TEXT | Prevents the victory or defeat text from appearing, but still plays the heroes victory animations and the music |
+| M_NO_REEQUIP | Prevents the Re-Equip button from being used when paused |
 
 ## Object
 *Flags for clear_flag(), get_flag() and set_flag() are:*
@@ -122,13 +122,13 @@ Flags category lists :
 ## AI
 | AI FLAG | DESCRIPTION |
 | ------------- | ------------- |
-| AI_DISABLE | ??? |
+| AI_DISABLE | The mob's brain is deactivate, can't act, move or attack |
 | AI_AGRESSIVE | ??? |
 | AI_BULLY | ??? |
 | AI_TARGET_MAGES | ??? |
 | AI_AVOID_OPP_ATTACKS | ??? |
 | AI_FORCE_ENABLE | ??? |
-| AI_IMMOBILE | ??? |
+| AI_IMMOBILE | The mob cannot moving, but can still perform actions |
 
 ## Item
 *Flags for found_item_type() are:*
