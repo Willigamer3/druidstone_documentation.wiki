@@ -7,8 +7,8 @@ Functions category lists :
 * ### 🗺️ Map & Level
   * Directions
 * ### 🔄 Iterators
-  * Cell Iterators
-  * AoE Iterators
+  * [Cell Iterators](#cell-iterators)
+  * [AoE Iterators](#aoe-iterators)
 * ### 🧠 Pathfinding
   * Paths
   * AI
@@ -182,3 +182,57 @@ end
 * `start_mission(mission_name, ...)` *???*
 * `uncomplete_mission(difficulty, mission_name)` *???*
 * `unlock_mission(mission_name)` *???*
+
+***
+## Cell Iterators
+* `all_map_objs(map)` *Iterates through all map objects*
+> ```ruby
+>for index,obj in all_map_objs(map) do
+>    -- do something with the object
+>end
+>```
+* `adjacent_cells(map, x, y, [num_neighbours])` *Iterates through all adjacent cells of a map square defined by x and y. num_neighbours must be 4 or 8 (default)*
+> ```ruby
+>for dir, x, y in adjacent_cells(map, x, y) do
+>    -- do something
+>end
+>```
+* `adjacent_cells_for_mob(mob)` *Iterates through all adjacent cells of a mob*
+> ```ruby
+>for packed_coord, x, y in adjacent_cells_for_mob(mob) do
+>    -- do something
+>end
+>```
+* `map_cells(map)` *Iterates through all map cells*
+> ```ruby
+>for x, y in map_cells(map) do
+>    -- do something
+>end
+>```
+* `map_mobs(map)` *Iterates through all mobs on the map*
+> ```ruby
+>for index, mob in map_mobs(map) do
+>    -- do something with the mob
+>end
+>```
+* `map_objs_at(map, x, y)` *Iterates through all objects in the map square specified by x and y*
+> ```ruby
+>for index, obj in map_objs_at(map, x, y) do
+>    -- do something
+>end
+>```
+* `random_map_cells(map)` *Iterates through all map cells in random order*
+> ```ruby
+>for x, y in random_map_cells(map) do
+>    -- do something
+>end
+>```
+
+## AoE Iterators
+* `aoe_blast_cells(map, x, y)` *???*
+* `aoe_blast_cells_with_radius(map, x, y, radius, square)` *???*
+* `aoe_cone_cells(map, origin_x, origin_y, target_x, target_y, range, block_flags)` *???*
+* `aoe_ice_cells(map, x, y)` *???*
+* `aoe_line_cells(map, x1, y1, x2, y2)` *???*
+* `aoe_move_sweep(mob)` *???*
+* `aoe_single_cell(map, x, y)` *???*
