@@ -1,12 +1,11 @@
 Functions category lists :
 * ### 🧩 Main
   * [General Utilities](#general-utilities)
-  * Game State
-  * Campaign
+  * [Game State](#game-state)
+  * [World Map](#world-map)
+  * [Campaign and Missions](#campaign-and-missions)
 * ### 🗺️ Map & Level
-  * Map Markers
   * Directions
-  * World Map
 * ### 🔄 Iterators
   * Cell Iterators
   * AoE Iterators
@@ -127,3 +126,59 @@ for xy in pairs(locations) do
      -- do something
 end
 ```
+
+## Game State
+
+* `clear_game_flag(flag)` *???*
+* `clear_story_event(flag)` *???*
+* `find_persistent_hero_state(name)` *???*
+* `gain_xp(hero_state, amount)` *???*
+* `get_enabled_hero_count()` *???*
+* `get_persistent_hero_state(name)` *???*
+* `get_game_flag(flag)` *???*
+* `get_registry(key)` *Retrieves a value from the persistent hashmap using the unique key. Returns nil if not defined. See also `set_registry`*
+* `get_story_event(flag)` *???*
+* `get_total_ability_uses(hero_state, ability_name, add_power_bonuses)` *???*
+* `get_xp_for_next_level(current_level)` *???*
+* `set_game_flag(flag)` *???*
+* `set_registry(key)` *Stores a value to a persistent hashmap. Useful for storing mod specific state to savegames.*
+> [!NOTE]
+> | Parameter | Type | Description |
+> | :---: | --- | --- |
+> | key | string | a unique key for the value |
+> | value | nil, number, string, boolean or table | cyclic tables not supported! |
+* `set_story_event(flag)` *???*
+
+## World Map
+
+* `is_main_menu_map(map)` *???*
+* `hide_site(map, site_name, hide)` *Hides a site on the world map; it cannot be viewed, nor can it be clicked for the missions window*
+* `reveal_site(map, site_name)` *Show a site on the world map. Generally used if the site has been previously hidden*
+* `get_site_ui_name(site)` *???*
+* `world_to_map(map, world_pos)` *???*
+
+## Campaign and Missions
+
+* `complete_bonus_objective(mission_name, objective_id)` *???*
+* `complete_mission(difficulty, mission_name)` *???*
+* `find_mission(mission_name)` *???*
+* `get_campaign(name)` *???*
+* `get_current_campaign()` *???*
+* `get_current_mission()` *???*
+* `get_mission(mission_name)` *???*
+* `get_mission_completed_count(mission_name)` *???*
+* `get_mission_rating(site_name, envs)` *???*
+* `get_mission_rewards_formatted(mission_name, dummy_map, env)` *???*
+* `is_bonus_objective_completed(mission_name, objective_id)` *???*
+* `is_main_campaign_mission(mission_name)` *???*
+* `is_mission_available(mission_name)` *???*
+* `is_mission_completed(mission_name)` *???*
+* `is_mission_completed2(mission_name, difficulty)` *???*
+* `is_mission_locked(mission_name)` *???*
+* `request_end_battle(status, end_flags)` *???*
+* `request_unlock_mission(mission_name)` *???*
+* `show_mission_briefing_dialog(ctx, site)` *???*
+* `site_completed(map, site_name, ctx)` *???*
+* `start_mission(mission_name, ...)` *???*
+* `uncomplete_mission(difficulty, mission_name)` *???*
+* `unlock_mission(mission_name)` *???*
