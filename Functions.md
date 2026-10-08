@@ -14,10 +14,10 @@ Functions category lists :
   * [AI](#ai)
 * ### ⚙️ Entities & Gameplay
   * [Objects](#objects)
-  * Mobs
+  * [Mobs](#mobs)
   * Spawners and Reinforcements
   * Heroes
-  * Inventories
+  * [Inventories](#inventories)
   * Cards
   * Implementing Abilities
 * ### 🏕️​ Rendering & Visual
@@ -32,6 +32,7 @@ Functions category lists :
   * Input
   * Camera
   * Audio
+  * [Wait and Updates](#wait-and-updates)
 
 --Manipulation--
 --Others (need to be clasified)--
@@ -149,7 +150,7 @@ end
 * `set_registry(key)` *Stores a value to a persistent hashmap. Useful for storing mod specific state to savegames.*
 > [!NOTE]
 > | Parameter | Type | Description |
-> | :---: | --- | --- |
+> | :---: | :---: | --- |
 > | key | string | a unique key for the value |
 > | value | nil, number, string, boolean or table | cyclic tables not supported! |
 * `set_story_event(flag)` *???*
@@ -249,8 +250,8 @@ end
 * `dump_path(path)` *???*
 * `find_path(map, x1, y1, x2, y2, [size], [target_size], [astar_flags], [block_flags], [ignore_mob], [preferred_edge], [mob], [max_path_length])` *Finds a path between map squares x1,y1 and x2,y2. This is the "low level" path finding function*
 > [!NOTE]
-> | Parameter | Type | Description
-> | :---: | --- | --- |
+> | Parameter | Type | Description |
+> | :---: | :---: | --- |
 > | map | map | |
 > | x1 | number | |
 > | y1 | number | |
@@ -360,12 +361,12 @@ end
 
 ## Objects
 
-* attach_obj(obj, parent_obj)` *???*
-* clear_flag(obj, flag)` *Flips off a flag on the specified object. See [Object Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#object)*
-* destroy(obj)` *Destroys an object from the map*
-* detach_object(obj)` *???*
-* drop_obj_from_above(obj)` *???*
-* find_arch_obj(obj_type)` *Returns the architype definition for object of type `obj_type` if found; otherwise nil*
+* `attach_obj(obj, parent_obj)` *???*
+* `clear_flag(obj, flag)` *Flips off a flag on the specified object. See [Object Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#object)*
+* `destroy(obj)` *Destroys an object from the map*
+* `detach_object(obj)` *???*
+* `drop_obj_from_above(obj)` *???*
+* `find_arch_obj(obj_type)` *Returns the architype definition for object of type `obj_type` if found; otherwise nil*
 > ```ruby
 >local arch_name = "skeleton_boss"      -- yeah, well, this example aint the best
 >local arch = find_arch_obj(arch_name)
@@ -373,49 +374,49 @@ end
 >    -- do something
 >end
 >```
-* find_loot_at(map, x, y, loot_type)` *Finds loot object of type loot_type from map square given by x and y. Returns nil if nothing is found. Loot types are declared in object definitions using `loot_item_type`*
-* find_named_obj(map, script_name)` *Returns an object with the given script name; nil if the object is not found. Use the Object panel in editor to set the script name*
-* find_obj(map, obj_type)` *Returns the first found object of type defined by `obj_type`; nil if no such object is found*
+* `find_loot_at(map, x, y, loot_type)` *Finds loot object of type loot_type from map square given by x and y. Returns nil if nothing is found. Loot types are declared in object definitions using `loot_item_type`*
+* `find_named_obj(map, script_name)` *Returns an object with the given script name; nil if the object is not found. Use the Object panel in editor to set the script name*
+* `find_obj(map, obj_type)` *Returns the first found object of type defined by `obj_type`; nil if no such object is found*
 > ```ruby
 >local boss = find_obj(map, "skeleton_boss")
 >if boss then
 >    -- do something with the boss
 >end
 >```
-* find_obj_at(map, obj_type, x, y)` *Returns the first found object of type defined by `obj_type` in map coordinates defined x and y; nil if no such object is found*
+* `find_obj_at(map, obj_type, x, y)` *Returns the first found object of type defined by `obj_type` in map coordinates defined x and y; nil if no such object is found*
 > ```ruby
 >local boss = find_obj(map, "skeleton_boss")
 >if boss then
 >    -- do something with the boss
 >end
 >```
-* find_obj_id(map, id)` *Returns the first found object of type defined by ID; nil if no such ID is found*
-* get_arch_obj(obj_type)` *Returns the architype definition for object of type `obj_type`. Raises an error if the architype cannot be found*
+* `find_obj_id(map, id)` *Returns the first found object of type defined by ID; nil if no such ID is found*
+* `get_arch_obj(obj_type)` *Returns the architype definition for object of type `obj_type`. Raises an error if the architype cannot be found*
 > ```ruby
 >local arch = get_arch_obj("skeleton_boss")
 >```
-* get_flag(obj, flag)` *Returns true if obj has the flag set on; otherwise false. See [Object Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#object)*
-* get_obj_scale(obj)` *Returns a vector that describes the scaling factor of the object*
-* get_world_pos(obj)` *Returns a vector that describes the position of the object in world space*
-* get_world_pos_y(obj)` *Returns a number that describes the height of the object, i.e. the Y axis coordinate in world space*
-* get_world_rot(obj)` *Returns the rotation matrix for the object*
-* get_world_rot_euler(obj)` *Extracts euler angles from the object's rotation matrix*
+* `get_flag(obj, flag)` *Returns true if obj has the flag set on; otherwise false. See [Object Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#object)*
+* `get_obj_scale(obj)` *Returns a vector that describes the scaling factor of the object*
+* `get_world_pos(obj)` *Returns a vector that describes the position of the object in world space*
+* `get_world_pos_y(obj)` *Returns a number that describes the height of the object, i.e. the Y axis coordinate in world space*
+* `get_world_rot(obj)` *Returns the rotation matrix for the object*
+* `get_world_rot_euler(obj)` *Extracts euler angles from the object's rotation matrix*
 > ```ruby
 >local rot_x, rot_y, rot_z = get_world_rot_euler(obj)
 >```
-* get_world_rot_z(obj)` *???*
-* is_ticker(obj)` *???*
-* is_timer(obj)` *???*
-* is_trigger(obj)` *???*
-* lerp_facing(obj, old_facing, new_facing, t)` *???*
-* move_obj(obj, ...)` *Translates an object in world space*
+* `get_world_rot_z(obj)` *???*
+* `is_ticker(obj)` *???*
+* `is_timer(obj)` *???*
+* `is_trigger(obj)` *???*
+* `lerp_facing(obj, old_facing, new_facing, t)` *???*
+* `move_obj(obj, ...)` *Translates an object in world space*
 > ```ruby
 >move_obj(obj, 0.0, 1.0, 0.0)        -- translate obj 1m along positive Y-axis
 >move_obj(obj, vec(0.0, -1.0, 0.0))  -- translate obj 1m along negative Y-axis
 >```
-* obj_adjacent(obj1, obj2)` *Returns true when objects occupy adjacent cells, i.e. the distance between them is exactly 1 square. Does not take edge blockers into account*
-* obj_behind(obj, target_obj)` *???*
-* obj_bounds(obj)` *Returns x1, y1, x2, y2 where:*
+* `obj_adjacent(obj1, obj2)` *Returns true when objects occupy adjacent cells, i.e. the distance between them is exactly 1 square. Does not take edge blockers into account*
+* `obj_behind(obj, target_obj)` *???*
+* `obj_bounds(obj)` *Returns x1, y1, x2, y2 where:*
 > [!NOTE]
 > x1: the minimum x coordinate occupied by obj
 > y1: the minimum y coordinate occupied by obj
@@ -425,17 +426,17 @@ end
 > ```ruby
 >local x1, y1, x2, y2 = obj_bounds(obj)
 >```
-* obj_bounds2(x, y, w, h, facing)` *Returns x1, y1, x2, y2 where:*
+* `obj_bounds2(x, y, w, h, facing)` *Returns x1, y1, x2, y2 where:*
 > [!NOTE]
 > x1: the minimum x coordinate
 > y1: the minimum y coordinate
 > x2: the maximum x coordinate
 > y2: the maximum y coordinate
 > ... of an object with dimensions defined by the parameters.
-* obj_closest_point(obj, x, y)` *Returns the point from obj footprint that is closest to x,y*
-* obj_distance(obj1, obj2)` *Returns the manhattan distance between obj1 and obj2*
-* obj_name(obj)` *???*
-* obj_size(obj)` *Returns the width and the height of the given object:*
+* `obj_closest_point(obj, x, y)` *Returns the point from obj footprint that is closest to x,y*
+* `obj_distance(obj1, obj2)` *Returns the manhattan distance between obj1 and obj2*
+* `obj_name(obj)` *???*
+* `obj_size(obj)` *Returns the width and the height of the given object:*
 > ```ruby
 >local troll = find_obj(map, "wood_troll")
 >if troll then
@@ -443,46 +444,179 @@ end
 >    -- ...
 >end
 >```
-* obj_size_rotated(obj)` *Returns the width and the height of the given object in its current facing:*
+* `obj_size_rotated(obj)` *Returns the width and the height of the given object in its current facing:*
 > ```ruby
 >local door_w, door_h = obj_size_rotated(door) --> 1,2 or 2,1 depending on the facing of the door
 >```
-* obj_size_rotated2(w, h, facing)` *Returns w and h ordered correctly based on facing*
-* obj_world_pos(obj, x, y, facing)` *Returns a world space vector that defines the position of the object when position to the specified square and facing. TODO describe coordinate systems somewhere: square <-> world space*
-* obj_world_to_map(obj, world_pos)` *Converts a vector in world space to map square coordinates for obj*
-* set_facing(obj, facing)` *Orients an object to specified facing. See facings*
-* set_facing_towards(obj, x, y)` *Orients an object towards a square defined by x and y. This function prefers diagonals; you may get better results with set_facing + octant*
-* set_flag(obj, flag)` *Flips on a flag on the specified object. See [Object Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#object)*
-* set_obj_scale(obj, scale)` *Set scaling for an object*
+* `obj_size_rotated2(w, h, facing)` *Returns w and h ordered correctly based on facing*
+* `obj_world_pos(obj, x, y, facing)` *Returns a world space vector that defines the position of the object when position to the specified square and facing. TODO describe coordinate systems somewhere: square <-> world space*
+* `obj_world_to_map(obj, world_pos)` *Converts a vector in world space to map square coordinates for obj*
+* `set_facing(obj, facing)` *Orients an object to specified facing. See facings*
+* `set_facing_towards(obj, x, y)` *Orients an object towards a square defined by x and y. This function prefers diagonals; you may get better results with set_facing + octant*
+* `set_flag(obj, flag)` *Flips on a flag on the specified object. See [Object Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#object)*
+* `set_obj_scale(obj, scale)` *Set scaling for an object*
 > ```ruby
 >set_obj_scale(obj, 2.0)                 -- uniform scaling
 >set_obj_scale(obj, vec(1.0, 2.0, 3.0))  -- non-uniform scaling
 >```
-* set_obj_scale3(obj, x, y, z)` *Set non-uniform scaling for an object*
-* set_pos(obj, x, y, update_transform)` *Translate obj into map square defined by x and y. Set update_transform to false to prevent the object's world transform from being updated*
-* set_world_pos(obj, pos)` *Translate obj to a position in world space defined by the vector pos. This updates the world transform for the root node of the object; the map square coordinates are left untouched*
-* set_world_pos3(obj, x, y, z)` *Translate obj to a position in world space defined by the x, y and z parameters.This updates the world transform for the root node of the object; the map square coordinates are left untouched*
-* set_world_pos_y(obj, y)` *Translate obj to the specified y coordinate in world space. This updates the world transform for the root node of the object; the map square coordinates are left untouched*
-* set_world_rot(obj, mat)` *Rotate obj by mat*
+* `set_obj_scale3(obj, x, y, z)` *Set non-uniform scaling for an object*
+* `set_pos(obj, x, y, update_transform)` *Translate obj into map square defined by x and y. Set update_transform to false to prevent the object's world transform from being updated*
+* `set_world_pos(obj, pos)` *Translate obj to a position in world space defined by the vector pos. This updates the world transform for the root node of the object; the map square coordinates are left untouched*
+* `set_world_pos3(obj, x, y, z)` *Translate obj to a position in world space defined by the x, y and z parameters.This updates the world transform for the root node of the object; the map square coordinates are left untouched*
+* `set_world_pos_y(obj, y)` *Translate obj to the specified y coordinate in world space. This updates the world transform for the root node of the object; the map square coordinates are left untouched*
+* `set_world_rot(obj, mat)` *Rotate obj by mat*
 > ```ruby
 >set_world_rot(obj, mat.look_at(vec(1.0, 2.0, 3.0)))
 >```
-* set_world_rot_euler(obj, x, y, z)` *Rotate obj using euler angles given by x-, y-, and z-parameters*
-* shake_obj(obj, intensity, duration)` *???*
-* shatter_forcefield(obj)` *???*
-* spawn(obj_type, [map], [x], [y], [facing], [id], [respawn_obj], [spawn_flags])` *Spawns an object and returns the new instance*
+* `set_world_rot_euler(obj, x, y, z)` *Rotate obj using euler angles given by x-, y-, and z-parameters*
+* `shake_obj(obj, intensity, duration)` *???*
+* vshatter_forcefield(obj)` *???*
+* `spawn(obj_type, [map], [x], [y], [facing], [id], [respawn_obj], [spawn_flags])` *Spawns an object and returns the new instance*
 > ```ruby
 >local skelly1 = spawn("skeleton")    -- spawn a skeleton next to the active hero
 >local skelly2 = spawn("skeleton", map, some_x, some_y)  -- spawn skeleton on map at some_x, some_y
 >```
-* spawn_at_obj(obj_type, obj)` *Spawns and returns an object of type obj_type in the square occupied by obj
-* wait_drop_obj(map)` *???*
-* close_door(obj)` *???*
-* close_door_async(obj)` *???*
-* close_portcullis(obj)` *???*
-* close_portcullis_async(obj)` *???*
-* open_door(obj)` *???*
-* open_door_async(obj)` *???*
-* open_door_instant(obj)` *???*
-* toggle_door(obj)` *???*
-* toggle_door_async(obj)` *???*
+* `spawn_at_obj(obj_type, obj)` *Spawns and returns an object of type obj_type in the square occupied by obj
+* `wait_drop_obj(map)` *???*
+* `close_door(obj)` *???*
+* `close_door_async(obj)` *???*
+* `close_portcullis(obj)` *???*
+* `close_portcullis_async(obj)` *???*
+* `open_door(obj)` *???*
+* `open_door_async(obj)` *???*
+* `open_door_instant(obj)` *???*
+* `toggle_door(obj)` *???*
+* `toggle_door_async(obj)` *???*
+* `ui_name_decorated(obj)` *???*
+
+## Mobs
+
+* `can_act(mob, [check_confused])` *Returns true when the mob can act:*
+> [!NOTE]
+> * is on the map, i.e. has not been destroyed
+> * has positive HP
+> * is not sleeping, petrified, frozen or stopped
+> * is not disabled
+> * is not confused: you can disable this with the optional parameter
+* `can_interact(mob, target, target_x, target_y)` *???*
+* check_melee_attack(attacker, target, reach)
+* check_melee_attack2(attacker, target_x, target_y, reach)
+* check_opportunity_attack(mob)
+* `clear_mob_flag(obj, flag)` *Clears the mob flag specified by flag for mob. See [Mob Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#mob)*
+* `clear_all_conditions(mob)` *Clears all conditions from mob*
+* `clear_condition(mob, cond, [silent])` *Clears condition cond from mob. Set silent to true to skip audiovisual side-effects related to clearing the condition in question. See [conditions](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition)*
+* counter_attack(mob, target)
+* `get_accessory(mob)` *???*
+* `get_arch_item(mob, item_name)` *???*
+* `get_armor(mob)` *???*
+* `get_condition(mob, cond)` *Returns true when mob has the condition defined by cond; otherwise false. See [conditions](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition)*
+* `get_condition_value(mob, cond)` *???*
+* `get_mob(map, x, y)` *Returns a mob (or a thing) that occupies map square defined by x and y; or nil when there is no mob in the square*
+* `get_mob_flag(obj, flag)` *Returns true if obj has the flag set on; otherwise false. See [Mob Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#mob)*
+* `get_move_cost_for_mob(mob, x, y)` *???*
+* `get_weapon(mob)` *???*
+* `has_any_condition(mob, ...)` *Returns true when mob has any of the listed conditions; otherwise false. See [conditions](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition)*
+> ```ruby
+>if not has_any_condition(mob, C_FREEZE, C_STOPPED, C_PETRIFIED) then
+>    -- do something
+>end
+>```
+* `has_cover(mob)` *Returns true when mob has cover; otherwise false*
+* `healing_effect(mob, sound_name)` *???*
+* `heal_mob(mob, amount, play_healing_effect)` *???*
+* `hide_weapons(mob)` *???*
+* `is_ai_controlled(mob)` *???*
+* `is_ally(mob1, mob2)` *???*
+* `is_dual_wielding(mob)` *???*
+* `is_harmful_condition(cond)` *???*
+* `is_immune(mob, cond)` *???*
+* `is_massive(mob)` *???*
+* `is_mob_moving(mob)` *???*
+* `is_enemy(mob1, mob2)` *???*
+* `is_equippable(mob, card_name)` *???*
+* `is_equipped(mob, card_name)` *???*
+* `is_mob(obj)` *Returns true if the obj is a mob; otherwise false. Remember that things are also mobs*
+* `is_thing(obj)` *Returns true if the obj is a thing; otherwise false*
+* `kill_mob(mob, flags, attacker)` *???*
+* `knockback_mob(mob, dir, damage_flags)` *???*
+* `knockback_mobs(map, x, y, damage_flags)` *???*
+* `lerp_mob_to_facing(mob, speed)` *???*
+* `lerp_mob_towards_precise(mob, target_x, target_y, speed)` *???*
+* `mob_affinity(mob, damage_type)` *???*
+* `mob_armor(mob)` *???*
+* `mob_block_flags(mob)` *Returns the default blocking flags for mob based on the type of the mob. See Block Flags*
+* `mob_bump(mob, dir)` *???*
+* `mob_dir_towards(mob, target_x, target_y)` *Returns a facing number, which specifies a direction from the center of the mob towards the center of the specified map square. Use this when determining which way to turn a mob when attacking. See facings*
+* `mob_faction(mob)` *Returns a number, which specifies whether the mob is an ally of the heroes, a neutral or an enemy of the heroes*
+> [!NOTE]
+> | Return Value| Description |
+> | :---: | --- |
+> | -1 | the mob is an enemy |
+> | 0 | the mob is neutral |
+> | 1 | the mob is an ally |
+* `mob_range(mob, [item_name])` *Returns a number, which specifies the attack range of the mob, optionally wielding an item*
+* `mob_reach(mob, [item_name])` *Returns a number, which specifies the reach of the mob, optionally wielding an item. Reach applies to melee attacks*
+* `mob_size(mob)` *Returns a number, which specifies the width/height of the mobs footprint. Only symmetric mobs are supported by the game!*
+* `mob_speed(mob)` *Returns a number, which specifies how many movement points the mob receives each round*
+* `mob_surrenders(mob)` *???*
+* `mob_turn_params(mob, facing, turn_around_dir, force_turn_anims)` *???*
+* `mob_xp(mob)` *???*
+* `move_to(mob, x, y, [movement_mode], [ignore_allies], [offset])` *Make mob walk to map square specified by x and y. Use in cinematics only*
+* `move_to_async(mob, x, y, [movement_mode], [ignore_allies], [offset])` *Prepare a plan for mob move to specified coordinates. Use in cinematics only. `wait_pending_moves(map)` does the actual moving part. This is useful for moving multiple mobs concurrently*
+* `move_to_waypoint(mob, waypoint_name, [movement_mode], [ignore_allies], [offset])` *Make mob move immediately to the same square as an object with script name `waypoint_name`. Use in cinematics only. This function blocks until the mob has moved*
+* `move_to_waypoint_async(mob, waypoint_name, movement_mode, ignore_allies, delay_in_seconds, offset)` *Prepare a plan for mob to move to the same square as an object with script name waypoint_name. Use in cinematics only. `wait_pending_moves(map)` does the actual moving part. This is useful for moving multiple mobs concurrently*
+* `push_mob(mob, dir, [move_flags])` *Make mob move one square to direction specified by dir. This blocks until the mob has moved*
+* `push_mob_async(mob, dir, move_flags, time_multiplier)` *Make mob move one square to direction specified by dir. This updates only game mechanics and exits immediately. Use together with `update_mob_movement()`, which moves all the model(s) in place for pushed mobs. When succesful, returns true; on failure returns false, error :*
+> [!NOTE]
+> | Error | Description |
+> | :---: | --- |
+> | "cannot_act" | the mob is dead or otherwise disabled |
+> | "moved" | the mob was moved to a unexpected location (e.g. teleport, knockback) |
+> | "blocked" | the move is blocked |
+> | "custom" | callback triggered and prevented the movement |
+* `push_mobs_away(map, x, y, visited)` *???*
+* `revive_mob(mob, instant)` *???*
+* `restore_weapons(mob, duration)` *???*
+* `set_condition(mob, cond, [duration], [silent])` *Make mob have condition specified by cond. Use duration to specify a non-standard duration for the condition; usually nil. Set silent to true to skip audiovisual side-effects related to setting the condition in question. See [conditions](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition)*
+* `set_cooldown(mob, ability_name, cooldown)` *???*
+* `say_line(mob, text, flags, responses, color)` *Makes the mob say something. See [Say Line Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#say-line)*
+* `say_line_async(mob, text, flags, responses, color)` *Makes the mob say something without block the UI. See `clear_async_dialogue_boxes` for remove and clean UI*
+* `set_skin(mob, skin)` *???*
+* `set_head_tracking_target(mob, target, offset_y)` *???*
+* `set_mob_flag(obj, flag)` *Sets the mob flag specified by flag on for mob. See [Mob Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#mob)*
+* `set_mob_shader_params(mob, saturation)` *???*
+* `teleport_mob(mob, x, y, facing)` *???*
+* `teleport_to_waypoint(mob, waypoint_name)` *???*
+* `turn_mob(mob, facing, speed, turn_around_dir, force_turn_anims)` *???*
+* `turn_mob_async(mob, facing, delay_in_seconds)` *???*
+* `turn_mob_relative(mob, rel_dir)` *???*
+* `turn_mob_towards(mob, x, y, speed, force_turn_anims)` *???*
+* `turn_mob_towards_async(mob, x, y, delay_in_seconds)` *???*
+
+### Mob Attack Settings
+* `get_attack_params(mob, item_name)` *Returns attack params for mob using an item*
+> [!NOTE]
+> | Key | Type | Description |
+> | :---: | :---: | --- |
+> | damage | number | how much damage to deal if the attack hits, can be number or range |
+> | damage_type | number | elemental damage type, see [Damage Types Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage-types) |
+> | damage_flags | number | see [Damage Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage) |
+> | accuracy | number | accuracy of the attack in range 0-100 |
+> | pierce | number | how many points of armor the attack ignores |
+> | inflict | number | condition to inflict on hit. See [conditions](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition) |
+> | inflict_chance | number | percentile chance to inflict the condition (default 100) |
+> | inflict_crit | number | condition to inflict on critical hit. See [conditions](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition) |
+> | leech | number | how many points the attacker heals on hit |
+> | leech_kill | number | how many points the attacker heals on kill |
+> | timestamp | number | timestamp used to prevent hitting large creatures more than once |
+> | on_attack_hit | function(attacker, target) | called when attack hits |
+
+## Inventories
+
+* `add_inventory(inventory, item_name, count, insert_front)` *???*
+
+## Wait and Updates
+
+* `wait_pending_moves(map)` *???*
+* `update_mob_movement(map)` *Updates and animates world space transforms for all moving mobs. Use `push_mob()` and `push_mob_async()` to actually move the game objects*
+* `update_weapons(mob)` *???*
