@@ -10,10 +10,10 @@ Functions category lists :
   * [Cell Iterators](#cell-iterators)
   * [AoE Iterators](#aoe-iterators)
 * ### 🧠 Pathfinding
-  * Paths
-  * AI
+  * [Paths](#paths)
+  * [AI](#ai)
 * ### ⚙️ Entities & Gameplay
-  * Objects
+  * [Objects](#objects)
   * Mobs
   * Spawners and Reinforcements
   * Heroes
@@ -242,3 +242,247 @@ end
 * `aoe_line_cells(map, x1, y1, x2, y2)` *???*
 * `aoe_move_sweep(mob)` *???*
 * `aoe_single_cell(map, x, y)` *???*
+
+## Paths
+
+* `clamp_path(path, mob, [block_flags])` *Clamps the path to maximum movement range of mob and returns the clamped path*
+* `dump_path(path)` *???*
+* `find_path(map, x1, y1, x2, y2, [size], [target_size], [astar_flags], [block_flags], [ignore_mob], [preferred_edge], [mob], [max_path_length])` *Finds a path between map squares x1,y1 and x2,y2. This is the "low level" path finding function*
+> [!NOTE]
+> | Parameter | Type | Description
+> | :---: | --- | --- |
+> | map | map | |
+> | x1 | number | |
+> | y1 | number | |
+> | x2 | number | |
+> | y2 | number | |
+> | size | number | the size of the mob that needs to squeezed through the path |
+> | target_size | number | the size of the target with pivot at x2,y2 |
+> | astar_flags | number | see [Astar Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#astar) |
+> | block_flags | number | see blocking related flags from [object flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#object) |
+> | ignore_mob | mob | ignore this mob during the path find |
+> | preferred_edge | number | direction that defines the edge preference, used for selecting between different equal length paths with mouse. Optional. |
+> | mob | mob | the mob that is moving. Optional, but must be specified when using ASTAR_IGNORE_ALLIES, *NEUTRAL, *ENEMIES flags. |
+> | max_path_length | number | the maximum move cost to follow |
+
+> ```ruby
+>--Returns a number when ASTAR_DISTANCE (total number of steps; not move cost!) is set on; otherwise a an array-like table, where each index contains the x and y coordinates and the table itself the total move cost of the path:
+>local path = find_path(...)
+>local total_move_cost = path.move_cost
+>for i=1,#path do
+>    local node = path[i]
+>    local x, y = node.x, node.y
+>    -- do something with x and y
+>end
+>```
+* `find_path_for_mob(mob, target_x, target_y, target_size, astar_flags, ignore_mob, preferred_edge, max_path_length)` *A convenience function for finding paths for mobs*
+* `follow_path(mob, path, adjacent_mode)` *Makes a mob walk along a path. This is rather low-level, but it might be useful in some rare cases in cinematics Prefer `ai_follow_path()` over this when implementing AI for AI controlled mobs, and `move_to` functions when implementing cinematics. Returns true if the mob was able to follow the path through; otherwise false*
+* `is_path_blocked(path, mob)` *???*
+
+## AI
+
+* `ai_use_item(mob, item_name)` *???*
+* `clear_ai_flag(obj, flag)` *???*
+* `get_ai_flag(obj, flag)` *???*
+* `get_ai_target(mob)` *???*
+* `set_ai_flag(obj, flag)` *???*
+* `set_ai_routine(mob, ai_routine)` *???*
+* `set_ai_target(mob, target)` *???*
+
+### Iterate Targets
+* `ai_advance(mob, targets)` *???*
+* `ai_choose_target(mob, max_range, targets)` *???*
+* `ai_find_enemies(mob, filter_callback)` *???*
+* `ai_find_firing_location(mob, max_range, targets)` *???*
+* `ai_melee(mob, item_name, targets)` *???*
+* `ai_possess(mob, item_name, targets)` *???*
+* `ai_ranged_attack(mob, item_name, targets)` *???*
+* `ai_simulate_attack(mob, item_name, target)` *???*
+* `ai_sorceress_true_form_acid_bolt(mob, item_name, target_x, target_y)` *???*
+* `ai_sorceress_true_form_advance(mob, item_name, targets)` *???*
+* `ai_sorceress_true_form_beam_attack(mob, item_name, target_x, target_y)` *???*
+* `ai_sorceress_true_form_find_targets(mob, max_range)` *???*
+* `ai_sorceress_true_form_melee_attack(mob, item_name, targets)` *???*
+* `ai_target_aoe(mob, firing_loc_x, firing_loc_y, aoe_cells, max_range, max_radius, targets)` *???*
+
+### Iterate Move/Path
+* `ai_flee(mob)` *???*
+* `ai_follow_heroes(mob)` *???*
+* `ai_follow_path(mob, path, move_flags)` *???*
+* `ai_move(mob, dir, first_move, last_move, move_flags)` *???*
+* `ai_move_to(mob, x, y, move_flags)` *???*
+* `ai_move_to_cautious(mob, x, y, allowed_damage, hp_margin, astar_flags, move_flags)` *???*
+* `ai_simulate_path(mob, path)` *???*
+* `ai_sorceress_find_teleport_location(mob, targets, min_jump_dist, preferred_min_dist, preferred_max_dist)` *??
+
+### Operates & Defined Abilities
+* `ai_basilisk_petrify(mob, item_name)` *???*
+* `ai_boar_charge(mob, item_name)` *???*
+* `ai_break_forcefield(mob, item_name)` *???*
+* `ai_centipede_poison_attack(mob, item_name)` *???*
+* `ai_charm(mob, item_name)` *???*
+* `ai_confuse(mob, item_name)` *???*
+* `ai_confused(mob)` *???*
+* `ai_coppe_steal_spell(mob, item_name)` *???*
+* `ai_cure(mob, item_name)` *???*
+* `ai_cure_self(mob, item_name)` *???*
+* `ai_dark_knight_rally(mob, item_name)` *???*
+* `ai_destroy_obstacles(mob, item_name)` *???*
+* `ai_dire_wolf_freezing_breath(mob, item_name)` *???*
+* `ai_dispel(mob, item_name)` *???*
+* `ai_dynamite(mob, item_name)` *???*
+* `ai_escape1_turn_off_lightning(mob, item_name)` *???*
+* `ai_fire(mob, item_name)` *???*
+* `ai_flank(mob, item_name)` *???*
+* `ai_forcebolt(mob, item_name)` *???*
+* `ai_guard(mob, item_name)` *???*
+* `ai_haste_self(mob, item_name)` *???*
+* `ai_ice(mob, item_name)` *???*
+* `ai_lightning(mob, item_name)` *???*
+* `ai_open_door(mob, door_name, unlock_doors)` *???*
+* `ai_potion_self(mob, item_name)` *???*
+* `ai_protect(mob, item_name)` *???*
+* `ai_protect_self(mob, item_name)` *???*
+* `ai_shield_self(mob, item_name)` *???*
+* `ai_sleep(mob, item_name)` *???*
+* `ai_sorceress_forcebolt(mob, item_name)` *???*
+* `ai_sorceress_summon(mob, item_name)` *???*
+* `ai_sorceress_teleport(mob, item_name)` *???*
+* `ai_sorceress_true_form_defend(mob, item_name)` *???*
+* `ai_sorceress_true_form_regenerate(mob, item_name)` *???*
+* `ai_sorceress_true_form_summon(mob, item_name)` *???*
+* `ai_sorceress_true_form_warp_space(mob, item_name)` *???*
+* `ai_stalker_phase_in_out(mob, item_name)` *???*
+* `ai_stalker_phase_out(mob, item_name)` *???*
+* `ai_suffocate(mob, item_name)` *???*
+* `ai_void_haunt_boss_raise_undead(mob, item_name)` *???*
+* `ai_void_haunt_raise_undead(mob, item_name)` *???*
+
+## Objects
+
+* attach_obj(obj, parent_obj)` *???*
+* clear_flag(obj, flag)` *Flips off a flag on the specified object. See [Object Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#object)*
+* destroy(obj)` *Destroys an object from the map*
+* detach_object(obj)` *???*
+* drop_obj_from_above(obj)` *???*
+* find_arch_obj(obj_type)` *Returns the architype definition for object of type `obj_type` if found; otherwise nil*
+> ```ruby
+>local arch_name = "skeleton_boss"      -- yeah, well, this example aint the best
+>local arch = find_arch_obj(arch_name)
+>if arch then
+>    -- do something
+>end
+>```
+* find_loot_at(map, x, y, loot_type)` *Finds loot object of type loot_type from map square given by x and y. Returns nil if nothing is found. Loot types are declared in object definitions using `loot_item_type`*
+* find_named_obj(map, script_name)` *Returns an object with the given script name; nil if the object is not found. Use the Object panel in editor to set the script name*
+* find_obj(map, obj_type)` *Returns the first found object of type defined by `obj_type`; nil if no such object is found*
+> ```ruby
+>local boss = find_obj(map, "skeleton_boss")
+>if boss then
+>    -- do something with the boss
+>end
+>```
+* find_obj_at(map, obj_type, x, y)` *Returns the first found object of type defined by `obj_type` in map coordinates defined x and y; nil if no such object is found*
+> ```ruby
+>local boss = find_obj(map, "skeleton_boss")
+>if boss then
+>    -- do something with the boss
+>end
+>```
+* find_obj_id(map, id)` *Returns the first found object of type defined by ID; nil if no such ID is found*
+* get_arch_obj(obj_type)` *Returns the architype definition for object of type `obj_type`. Raises an error if the architype cannot be found*
+> ```ruby
+>local arch = get_arch_obj("skeleton_boss")
+>```
+* get_flag(obj, flag)` *Returns true if obj has the flag set on; otherwise false. See [Object Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#object)*
+* get_obj_scale(obj)` *Returns a vector that describes the scaling factor of the object*
+* get_world_pos(obj)` *Returns a vector that describes the position of the object in world space*
+* get_world_pos_y(obj)` *Returns a number that describes the height of the object, i.e. the Y axis coordinate in world space*
+* get_world_rot(obj)` *Returns the rotation matrix for the object*
+* get_world_rot_euler(obj)` *Extracts euler angles from the object's rotation matrix*
+> ```ruby
+>local rot_x, rot_y, rot_z = get_world_rot_euler(obj)
+>```
+* get_world_rot_z(obj)` *???*
+* is_ticker(obj)` *???*
+* is_timer(obj)` *???*
+* is_trigger(obj)` *???*
+* lerp_facing(obj, old_facing, new_facing, t)` *???*
+* move_obj(obj, ...)` *Translates an object in world space*
+> ```ruby
+>move_obj(obj, 0.0, 1.0, 0.0)        -- translate obj 1m along positive Y-axis
+>move_obj(obj, vec(0.0, -1.0, 0.0))  -- translate obj 1m along negative Y-axis
+>```
+* obj_adjacent(obj1, obj2)` *Returns true when objects occupy adjacent cells, i.e. the distance between them is exactly 1 square. Does not take edge blockers into account*
+* obj_behind(obj, target_obj)` *???*
+* obj_bounds(obj)` *Returns x1, y1, x2, y2 where:*
+> [!NOTE]
+> x1: the minimum x coordinate occupied by obj
+> y1: the minimum y coordinate occupied by obj
+> x2: the minimum x coordinate occupied by obj
+> y2: the minimum y coordinate occupied by obj
+> The object coordinates are clamped within map boundaries.
+> ```ruby
+>local x1, y1, x2, y2 = obj_bounds(obj)
+>```
+* obj_bounds2(x, y, w, h, facing)` *Returns x1, y1, x2, y2 where:*
+> [!NOTE]
+> x1: the minimum x coordinate
+> y1: the minimum y coordinate
+> x2: the maximum x coordinate
+> y2: the maximum y coordinate
+> ... of an object with dimensions defined by the parameters.
+* obj_closest_point(obj, x, y)` *Returns the point from obj footprint that is closest to x,y*
+* obj_distance(obj1, obj2)` *Returns the manhattan distance between obj1 and obj2*
+* obj_name(obj)` *???*
+* obj_size(obj)` *Returns the width and the height of the given object:*
+> ```ruby
+>local troll = find_obj(map, "wood_troll")
+>if troll then
+>    local w,h = obj_size() --> w = 2, h = 2
+>    -- ...
+>end
+>```
+* obj_size_rotated(obj)` *Returns the width and the height of the given object in its current facing:*
+> ```ruby
+>local door_w, door_h = obj_size_rotated(door) --> 1,2 or 2,1 depending on the facing of the door
+>```
+* obj_size_rotated2(w, h, facing)` *Returns w and h ordered correctly based on facing*
+* obj_world_pos(obj, x, y, facing)` *Returns a world space vector that defines the position of the object when position to the specified square and facing. TODO describe coordinate systems somewhere: square <-> world space*
+* obj_world_to_map(obj, world_pos)` *Converts a vector in world space to map square coordinates for obj*
+* set_facing(obj, facing)` *Orients an object to specified facing. See facings*
+* set_facing_towards(obj, x, y)` *Orients an object towards a square defined by x and y. This function prefers diagonals; you may get better results with set_facing + octant*
+* set_flag(obj, flag)` *Flips on a flag on the specified object. See [Object Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#object)*
+* set_obj_scale(obj, scale)` *Set scaling for an object*
+> ```ruby
+>set_obj_scale(obj, 2.0)                 -- uniform scaling
+>set_obj_scale(obj, vec(1.0, 2.0, 3.0))  -- non-uniform scaling
+>```
+* set_obj_scale3(obj, x, y, z)` *Set non-uniform scaling for an object*
+* set_pos(obj, x, y, update_transform)` *Translate obj into map square defined by x and y. Set update_transform to false to prevent the object's world transform from being updated*
+* set_world_pos(obj, pos)` *Translate obj to a position in world space defined by the vector pos. This updates the world transform for the root node of the object; the map square coordinates are left untouched*
+* set_world_pos3(obj, x, y, z)` *Translate obj to a position in world space defined by the x, y and z parameters.This updates the world transform for the root node of the object; the map square coordinates are left untouched*
+* set_world_pos_y(obj, y)` *Translate obj to the specified y coordinate in world space. This updates the world transform for the root node of the object; the map square coordinates are left untouched*
+* set_world_rot(obj, mat)` *Rotate obj by mat*
+> ```ruby
+>set_world_rot(obj, mat.look_at(vec(1.0, 2.0, 3.0)))
+>```
+* set_world_rot_euler(obj, x, y, z)` *Rotate obj using euler angles given by x-, y-, and z-parameters*
+* shake_obj(obj, intensity, duration)` *???*
+* shatter_forcefield(obj)` *???*
+* spawn(obj_type, [map], [x], [y], [facing], [id], [respawn_obj], [spawn_flags])` *Spawns an object and returns the new instance*
+> ```ruby
+>local skelly1 = spawn("skeleton")    -- spawn a skeleton next to the active hero
+>local skelly2 = spawn("skeleton", map, some_x, some_y)  -- spawn skeleton on map at some_x, some_y
+>```
+* spawn_at_obj(obj_type, obj)` *Spawns and returns an object of type obj_type in the square occupied by obj
+* wait_drop_obj(map)` *???*
+* close_door(obj)` *???*
+* close_door_async(obj)` *???*
+* close_portcullis(obj)` *???*
+* close_portcullis_async(obj)` *???*
+* open_door(obj)` *???*
+* open_door_async(obj)` *???*
+* open_door_instant(obj)` *???*
+* toggle_door(obj)` *???*
+* toggle_door_async(obj)` *???*
