@@ -478,16 +478,32 @@ end
 >```
 * `spawn_at_obj(obj_type, obj)` *Spawns and returns an object of type obj_type in the square occupied by obj
 * `wait_drop_obj(map)` *???*
+* `ui_name_decorated(obj)` *???*
+
+### Door Functions
 * `close_door(obj)` *???*
 * `close_door_async(obj)` *???*
 * `close_portcullis(obj)` *???*
 * `close_portcullis_async(obj)` *???*
+* `is_door_open(obj)` *???*
 * `open_door(obj)` *???*
 * `open_door_async(obj)` *???*
 * `open_door_instant(obj)` *???*
 * `toggle_door(obj)` *???*
 * `toggle_door_async(obj)` *???*
-* `ui_name_decorated(obj)` *???*
+
+### Interaction Functions
+* `begin_interaction(mob, obj, dir, delta)` *???*
+* `end_interaction(mob)` *???*
+* `interact_chest(mob, chest, dir)` *???*
+* `interact_door(mob, door, dir)` *???*
+* `interact_exploding_barrel(mob, barrel, dir)` *???*
+* `interact_lever(mob, lever, dir)` *???*
+* `interact_loot_box(mob, box, dir)` *???*
+* `interact_merchant(mob, merchant, dir)` *???*
+* `interact_monolith(mob, monolith, dir)` *???*
+* `interact_spellbook(mob, spellbook, dir)` *???*
+* `interact_with_obj(mob, obj, target_x, target_y)` *???*
 
 ## Mobs
 
@@ -499,13 +515,10 @@ end
 > * is not disabled
 > * is not confused: you can disable this with the optional parameter
 * `can_interact(mob, target, target_x, target_y)` *???*
-* check_melee_attack(attacker, target, reach)
-* check_melee_attack2(attacker, target_x, target_y, reach)
-* check_opportunity_attack(mob)
 * `clear_mob_flag(obj, flag)` *Clears the mob flag specified by flag for mob. See [Mob Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#mob)*
 * `clear_all_conditions(mob)` *Clears all conditions from mob*
 * `clear_condition(mob, cond, [silent])` *Clears condition cond from mob. Set silent to true to skip audiovisual side-effects related to clearing the condition in question. See [conditions](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition)*
-* counter_attack(mob, target)
+* `condition_zdescription(condition, value)` *???*
 * `get_accessory(mob)` *???*
 * `get_arch_item(mob, item_name)` *???*
 * `get_armor(mob)` *???*
@@ -575,8 +588,10 @@ end
 > | "blocked" | the move is blocked |
 > | "custom" | callback triggered and prevented the movement |
 * `push_mobs_away(map, x, y, visited)` *???*
-* `revive_mob(mob, instant)` *???*
+* `remove_harmful_conditions(mob)` *???*
+* `reset_cooldowns(mob)` *???*
 * `restore_weapons(mob, duration)` *???*
+* `revive_mob(mob, instant)` *???*
 * `set_condition(mob, cond, [duration], [silent])` *Make mob have condition specified by cond. Use duration to specify a non-standard duration for the condition; usually nil. Set silent to true to skip audiovisual side-effects related to setting the condition in question. See [conditions](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition)*
 * `set_cooldown(mob, ability_name, cooldown)` *???*
 * `say_line(mob, text, flags, responses, color)` *Makes the mob say something. See [Say Line Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#say-line)*
@@ -585,6 +600,7 @@ end
 * `set_head_tracking_target(mob, target, offset_y)` *???*
 * `set_mob_flag(obj, flag)` *Sets the mob flag specified by flag on for mob. See [Mob Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#mob)*
 * `set_mob_shader_params(mob, saturation)` *???*
+* `set_weapon(mob, weapon_name, no_idle_anim)` *???*
 * `teleport_mob(mob, x, y, facing)` *???*
 * `teleport_to_waypoint(mob, waypoint_name)` *???*
 * `turn_mob(mob, facing, speed, turn_around_dir, force_turn_anims)` *???*
@@ -594,6 +610,11 @@ end
 * `turn_mob_towards_async(mob, x, y, delay_in_seconds)` *???*
 
 ### Mob Attack Settings
+* `check_melee_attack(attacker, target, reach)` *???*
+* `check_melee_attack2(attacker, target_x, target_y, reach)` *???*
+* `check_opportunity_attack(mob)` *???*
+* `counter_attack(mob, target)` *???*
+* `dump_attack_params(attack_params)` *???*
 * `get_attack_params(mob, item_name)` *Returns attack params for mob using an item*
 > [!NOTE]
 > | Key | Type | Description |
@@ -610,6 +631,14 @@ end
 > | leech_kill | number | how many points the attacker heals on kill |
 > | timestamp | number | timestamp used to prevent hitting large creatures more than once |
 > | on_attack_hit | function(attacker, target) | called when attack hits |
+* `make_attack_params(damage, damage_flags, damage_type)` *???*
+* `melee_attack(attacker, target_x, target_y, attack_params, use_off_hand_weapon)` *???*
+* `preview_damage_for_sweep(map, attack_params)` *???*
+* `set_damage_flags(attack_params, damage_flags)` *???*
+* `use_melee_attack_2x2(mob, item_name, target_x, target_y)` *???*
+* `use_melee_attack_3x3(mob, item_name, target_x, target_y)` *???*
+* `use_melee_attack_diagonal_lerp(mob, item_name, target_x, target_y)` *???*
+* `use_melee_weapon(mob, item_name, target_x, target_y)` *???*
 
 ## Inventories
 
@@ -617,6 +646,11 @@ end
 
 ## Wait and Updates
 
+* `wait_fade()` *???*
 * `wait_pending_moves(map)` *???*
+* `wait_projectiles(map)` *???*
+* `wait_spawnfx(map)` *???*
 * `update_mob_movement(map)` *Updates and animates world space transforms for all moving mobs. Use `push_mob()` and `push_mob_async()` to actually move the game objects*
+* `update_passives(map)` *???*
+* `update_texcoord_anim_material(material, scale_x, scale_y, offset_x, offset_y, r, g, b, a)` *???*
 * `update_weapons(mob)` *???*
