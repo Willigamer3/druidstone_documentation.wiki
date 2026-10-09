@@ -135,15 +135,9 @@ end
 * `clear_game_flag(flag)` *???*
 * `clear_story_event(flag)` *???*
 * `fade_room(map, room, show)` *???*
-* `find_persistent_hero_state(name)` *???*
-* `gain_xp(hero_state, amount)` *???*
-* `get_enabled_hero_count()` *???*
-* `get_persistent_hero_state(name)` *???*
 * `get_game_flag(flag)` *???*
 * `get_registry(key)` *Retrieves a value from the persistent hashmap using the unique key. Returns nil if not defined. See also `set_registry`*
 * `get_story_event(flag)` *???*
-* `get_total_ability_uses(hero_state, ability_name, add_power_bonuses)` *???*
-* `get_xp_for_next_level(current_level)` *???*
 * `kill_delayed(map)` *???*
 * `reveal_map(map, show)` *???*
 * `reveal_room(map, room_number, show)` *???*
@@ -674,6 +668,7 @@ end
 * `activate_hero(mob)` *???*
 * `remove_hero(mob)` *???*
 * `find_able_hero(preferred_hero)` *???*
+* `find_persistent_hero_state(name)` *???*
 * `unlock_hero(name)` *???*
 * `find_hero(name)` *Returns a hero from the current map; or nil if the hero is not on the map. See also `require_hero`*
 > ```ruby
@@ -682,8 +677,13 @@ end
 >    -- do something with leonhard
 >end
 >```
+* `gain_xp(hero_state, amount)` *???*
 * `get_ability_level(hero_name, ability_name)` *???*
 * `get_active_hero()` *Gets the hero with the green circle. Might be nil*
+* `get_enabled_hero_count()` *???*
+* `get_xp_for_next_level(current_level)` *???*
+* `get_persistent_hero_state(name)` *???*
+* `get_total_ability_uses(hero_state, ability_name, add_power_bonuses)` *???*
 * `is_active_hero(mob)` *Returns true when mob is the active hero; otherwise false*
 * `is_any_hero_alive()` *Returns true when there is a non-petrified hero in the party with positive HP; otherwise false. Guest stars, i.e. summoned PCs / NPCs do not count (Stirling, the Shido...)*
 * `is_hero(mob)` *Returns true when mob is in the party; otherwise false*
@@ -803,6 +803,7 @@ end
 > | click_callback(target, x, y) | called when clicking on a target (valid or not), return false to invalidate target |
 > | button_text | if given, a button with the given text is added to the use item dialog |
 > | flags2 | even more targetting flags. See flags |
+
 > ```ruby
 >-- the actual code from the game for e.g. firing a bow:
 >function use_ranged_weapon(mob, item_name, target_x, target_y)
