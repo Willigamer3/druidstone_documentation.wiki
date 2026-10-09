@@ -780,7 +780,7 @@ end
 >    -- ...
 >end
 >```
-* `choose_target(mob, item_name, flags, options)` *
+* `choose_target(mob, item_name, flags, options)` *Triggers target selection mode for an item named item_name*
 > [!NOTE]
 > | Parameter | Description |
 > | :---: | --- |
