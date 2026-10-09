@@ -15,17 +15,17 @@ Functions category lists :
 * ### ⚙️ Entities & Gameplay
   * [Objects](#objects)
   * [Mobs](#mobs)
-  * Spawners and Reinforcements
-  * Heroes
+  * [Spawners and Reinforcements](#spawners-and-reinforcements)
+  * [Heroes](#heroes)
   * [Inventories](#inventories)
-  * Cards
-  * Implementing Abilities
+  * [Cards](#cards)
+  * [Implementing Abilities](#implementing-abilities)
 * ### 🏕️​ Rendering & Visual
-  * Models
-  * Lights
-  * Particles
-  * Animations
-  * Effects
+  * [Models](#models)
+  * [Lights](#lights)
+  * [Particles](#particles)
+  * [Animations](#animations)
+  * [Effects](#effects)
 * ### 🎥 Interface
   * Map Markers
   * GUI
@@ -144,6 +144,7 @@ end
 * `get_story_event(flag)` *???*
 * `get_total_ability_uses(hero_state, ability_name, add_power_bonuses)` *???*
 * `get_xp_for_next_level(current_level)` *???*
+* `kill_delayed(map)` *???*
 * `reveal_map(map, show)` *???*
 * `reveal_room(map, room_number, show)` *???*
 * `set_game_flag(flag)` *???*
@@ -596,7 +597,9 @@ end
 * `set_cooldown(mob, ability_name, cooldown)` *???*
 * `say_line(mob, text, flags, responses, color)` *Makes the mob say something. See [Say Line Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#say-line)*
 * `say_line_async(mob, text, flags, responses, color)` *Makes the mob say something without block the UI. See `clear_async_dialogue_boxes` for remove and clean UI*
+* `clear_async_dialogue_boxes(map)` *???*
 * `set_skin(mob, skin)` *???*
+* `set_hand_item(mob, bone_name, item_name)` *???*
 * `set_head_tracking_target(mob, target, offset_y)` *???*
 * `set_mob_flag(obj, flag)` *Sets the mob flag specified by flag on for mob. See [Mob Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#mob)*
 * `set_mob_shader_params(mob, saturation)` *???*
@@ -640,12 +643,328 @@ end
 * `use_melee_attack_diagonal_lerp(mob, item_name, target_x, target_y)` *???*
 * `use_melee_weapon(mob, item_name, target_x, target_y)` *???*
 
+## Spawners and Reinforcements
+
+* `activate_spawner_group(map, spawn_group_index, [delay_value], [on_spawn], [flags], [camera_height])` *Activates a group of spawner objects immediately*
+> [!NOTE]
+> | Parameter | Description |
+> | :---: | --- |
+> | map | |
+> | spawn_group_index | the index of the spawner group to activate. Set from the editor using the Spawner panel |
+> | delay_value | delay in ms between activating individual spawners within the group. Defaults to 0 |
+> | on_spawn | called for each activated spawner: function(mob, spawner). Optional |
+> | flags | see [Spawner Group Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#spawner-group) |
+> | camera_height | sets the camera to the specified height in meters - good values are between 15-30 |
+* `add_reinforcements(map, round, spawn_group_index)` *Make the game activate a spawner group defined by `spawn_group_index` on round round*
+* `clear_reinforcements(map)` *Clears all scheduled reinforcements from the map*
+* `get_time_to_next_reinforcement(map)` *Returns a number, which indicates how many rounds further is the next scheduled reinforcement. Returns nil when there are no reinforcements coming*
+* `is_spawner(obj)` *Returns true when obj is a spawner*
+
+### Fx Spawn Effects
+* `spawnfx_darkness(mob, silent)` *???*
+* `spawnfx_dire_wolf(mob, silent)` *???*
+* `spawnfx_dissolve(mob, silent)` *???*
+* `spawnfx_drop_above(mob, silent)` *???*
+* `spawnfx_raise_from_water(mob, silent)` *???*
+* `spawnfx_siren(mob, silent)` *???*
+* `spawnfx_teleport(mob, silent)` *???*
+* `spawnfx_undead_crawl(mob, silent)` *???*
+
+## Heroes
+* `activate_hero(mob)` *???*
+* `remove_hero(mob)` *???*
+* `find_able_hero(preferred_hero)` *???*
+* `unlock_hero(name)` *???*
+* `find_hero(name)` *Returns a hero from the current map; or nil if the hero is not on the map. See also `require_hero`*
+> ```ruby
+>local leonhard = require_hero("hero")
+>if leonhard then
+>    -- do something with leonhard
+>end
+>```
+* `get_ability_level(hero_name, ability_name)` *???*
+* `get_active_hero()` *Gets the hero with the green circle. Might be nil*
+* `is_active_hero(mob)` *Returns true when mob is the active hero; otherwise false*
+* `is_any_hero_alive()` *Returns true when there is a non-petrified hero in the party with positive HP; otherwise false. Guest stars, i.e. summoned PCs / NPCs do not count (Stirling, the Shido...)*
+* `is_hero(mob)` *Returns true when mob is in the party; otherwise false*
+* `is_hero_unlocked(name)` *???*
+* `is_item_usable_by_hero(mob, item_name)` *???*
+* `is_known_ability(mob, ability_name)` *???*
+* `is_melee_weapon(weapon_name)` *???*
+* `require_hero(name)` *For easy cinematics: finds a hero from the current map or spawns it if not found. See also `find_hero`*
+> ```ruby
+>local leonhard = require_hero("hero")
+>local aava = require_hero("dryad")
+>local oiko = require_hero("mage")
+>local mochizuki = require_hero("ninja")
+>local stirling = require_hero("thief")
+>```
+* `revive_heroes(instant)` *???*
+* `set_active_hero(mob)` *Make mob the active hero. Call only with party members...*
+* `scabbard_weapons(mob)` *Make mob scabbard the weapons with an animation. Works properly only for main player characters. This function blocks until the mob has scabbarded the weapons*
+* `scabbard_weapons_async(mob)` *Make mob scabbard the weapons with an animation. Works properly only for main player characters. This function exits on the same frame*
+* `unscabbard_weapons_async(mob)` *Make mob pull out the weapons with an animation. Works properly only for main player characters. This function exits on the same frame*
+* `init_hero_equipment(mob)` *???*
+
 ## Inventories
 
 * `add_inventory(inventory, item_name, count, insert_front)` *???*
+* `dump_inventory(inventory)` *???*
+* `get_inventory(inventory, item_name)` *???*
+* `get_inventory_raw(inventory, item_name)` *???*
+* `get_merchant_inventory()` *Returns an array containing the items in the merchant's inventory. The structure is as follows:*
+> ```ruby
+>{
+>  {
+>    count = 1,
+>    item_name = "spear"
+>  },
+>  {
+>    count = 1,
+>    item_name = "axe"
+>  }
+>}
+>```
+* `get_party_inventory()` *Returns an array containing the items in the party's shared inventory. The structure is as follows:*
+> ```ruby
+>{
+>  {
+>    count = 1,
+>    item_name = "2h_axe"
+>  },
+>  {
+>    count = 1,
+>    item_name = "2h_hammer"
+>  }
+>}
+>```
+* `has_inventory(inventory, item_name)` *???*
+* `remove_inventory(inventory, item_name, count, remove_when_depleted)` *???*
+* `set_inventory(inventory, item_name, count, remove_when_depleted, insert_front)` *???*
+* `set_new_arrival(item_name, value)` *For showing/disabling new arrival indicator on cards in merchant dialog, value should be true or false*
+* `sort_inventory(inventory)` *???*
+* `spend_inventory(inventory, item_name, count, remove_when_depleted)` *???*
+
+## Cards
+
+* `find_card(card_name)` *???*
+* `get_equipped_card(mob, slot)` *???*
+* `get_power_upgrades(hero_state, card_name)` *???*
+* `get_card(card_name)` *???*
+* `item_price(card_name)` *???*
+* `card_description(card, mob_opt, strip_line_breaks, focused)` *???*
+
+## Implementing Abilities
+
+* `can_use_item(mob, item_name)` *Returns true when mob can use item with name item_name; otherwise false*
+* `choose_multiple_targets(mob, item_name, flags, num_targets, options)` *Triggers target selection mode for multiple targets. num_targets specifies how many targets to select. See other parameters described below*
+> ```ruby
+>function use_caltrops(mob, item_name, target_x, target_y)
+>    local num_caltrops = 3
+>    local map = mob.map
+>
+>    local targets
+>    if target_x then
+>        targets = { target_x + target_y * map.width }
+>    else
+>        local flags = TARGET_UNBLOCKED_FOR_MOVE + TARGET_LOS_FROM_MOB + TARGET_TRAJECTORY + TARGET_NO_STACKING
+>        targets = choose_multiple_targets(mob, item_name, flags, num_caltrops)
+>    end
+>    if targets == nil then return false end
+>    -- ...
+>    -- throw caltrops to selected squares
+>    for i=1,#targets do
+>        local target_x, target_y = unpack_xy(targets[i], map.width)
+>        -- ...
+>    end
+>    -- ...
+>end
+>```
+* `choose_target(mob, item_name, flags, options)` *
+> [!NOTE]
+> | Parameter | Description |
+> | :---: | --- |
+> | mob | the acting mob |
+> | item_name | the name of the item, ability or spell |
+> | flags | See [Target Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#target) |
+> | options | options is a table with optional parameters, all fields are optional, listed below |
+>
+> | Option | Description |
+> | :---: | --- |
+> | range | number, override card's range parameter |
+> | aoe_iterator(map, target_x, target_y, opt_path) | function which, given the target coordinates, iterates the affected cells. Optionally the iterator may receive an A* path to target coords |
+> | origin_x | number, override the source coordinates of the attack |
+> | origin_y | number, override the source coordinates of the attack |
+> | validity_map | a set of packed cell xy-coordinates, these cells are visualized as the range of the attack |
+> | damage_preview_callback(mob, item_name, x, y) | a function which can modify the preview damage |
+> | info_callback(target, x, y) | a callback for draw additional info to the screen (e.g. immunities) |
+> | validate_target_callback(target, x, y) | a function for doing extra validation to the target, the function may return false and error message to prevent targetting |
+> | redirect_callback(target, x, y) | a function for redirection targeting to another object (e.g. for draw) |
+> | click_callback(target, x, y) | called when clicking on a target (valid or not), return false to invalidate target |
+> | button_text | if given, a button with the given text is added to the use item dialog |
+> | flags2 | even more targetting flags. See flags |
+> ```ruby
+>-- the actual code from the game for e.g. firing a bow:
+>function use_ranged_weapon(mob, item_name, target_x, target_y)
+>    if target_x == nil then
+>        local flags = TARGET_MOB + TARGET_THING + TARGET_LOS_FROM_MOB + TARGET_TRAJECTORY
+>        target_x, target_y = choose_target(mob, item_name, flags)
+>        if target_x == nil then return false end
+>    end
+>
+>    spend_item(mob, item_name)
+>    ranged_attack(mob, item_name, target_x, target_y)
+>    return true
+>end
+>```
+* `compute_damage(mob, damage, damage_flags, damage_type, pierce)` *???*
+* `confirm_use_item(mob, item_name, button_text, is_cell_affected, max_affected_range, color, disable_use_button, frame_callback)` *???*
+* `damage_tile(map, x, y, [dir], [dmg], [damage_flags], [damage_type], [pierce], [timestamp], [attacker])` *Inflicts damage to a map square defined by x and y. Returns true, dmg when damage was dealt*
+> [!NOTE]
+> | Parameter | Description |
+> | :---: | --- |
+> | map | |
+> | x |  |
+> | y |  |
+> | dir | the direction where the damage came from; use -1 for random direction. Defaults to -1 |
+> | dmg | how many points of damage. Defaults to 1 |
+> | damage_flags | see [Damage Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage). Defauls to none |
+> | damage_type| see [Damage Types Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage-types). Defaults to DT_PHYSICAL |
+> | pierce | how many points of armor to pierce. Optional |
+> | timestamp | specify a timestamp to prevent AoE attacks from damaging the same large mob multiple times. Optional. See `map_timestamp()` |
+> | attacker | the mob that committed the attack. Optional |
+* `execute_attack(map, attacker, target_x, target_y, attack_params)` *Executes an attack by mob attacker at map square defined by x and y using an attack defined by attack_params. Returns true when the attack took place. See `get_attack_params()`*
+* `explosion(map, x, y, radius, dmg, damage_flags, attacker, height)` *???*
+* `get_attack_type(attack_params)` *???*
+* `is_ranged_weapon(weapon_name)` *???*
+* `ranged_attack(mob, weapon_name, target_x, target_y, attack_params, execute_attack_callback)` *???*
+* `prepare_spell(mob, spell_name, target_x, target_y, counterspell)` *???*
+* `reset_damage_previews(map)` *???*
+* `spend_action_point(mob)` *???*
+* `spend_item(mob, item_name)` *???*
+* `spend_gold(amount)` *???*
+* `throw_grenade(mob, grenade_item_name, target_x, target_y)` *???*
+* `found_item(mob, item, x, y)` *???*
+* `found_item_type(mob, item_name, where, flags, count)` *???*
+
+## Models
+
+* `attach_bone(obj, parent_obj, bone_name)` *???*
+* `fade_model(obj, target_dissolve, time)` *???*
+* `fade_model_async(obj, target_dissolve, time, destroy_obj)` *???*
+* `get_bone_world_pos(obj, bone_name)` *???*
+* `get_model_dissolve(obj)` *???*
+* `get_model_height(obj)` *???*
+* `get_model_local_bounds(obj)` *???*
+* `get_model_materials(obj)` *???*
+* `get_model_pass_mask(obj)` *???*
+* `get_model_skeleton(obj)` *???*
+* `get_model_stats(obj)` *???*
+* `get_model_world_bounds(obj)` *???*
+* `hide_model(obj, hide)` *???*
+* `is_model(obj)` *???*
+* `is_model_hidden(obj)` *???*
+* `make_unique_material(obj, material_name)` *???*
+* `resolve_parent_node(obj, parent_name)` *???*
+* `set_model_cast_shadow(obj, cast_shadow)` *???*
+* `set_model_dissolve(obj, dissolve, shadow_dissolve, mesh_name)` *???*
+* `set_model_dissolving(enabled, immediate)` *???*
+* `set_model_local_bounds(obj, pos, size)` *???*
+* `set_model_material(obj, material)` *???*
+* `set_model_pass_mask(obj, pass_mask)` *???*
+* `set_model_pass_mask_bits(obj, pass_mask_bits)` *???*
+
+## Lights
+
+* `fade_light(obj, target_value, time, destroy)` *???*
+* `get_light_blur_shadow_map(obj)` *???*
+* `get_light_cascade_count(obj)` *???*
+* `get_light_cast_shadow(obj)` *???*
+* `get_light_color(obj, index)` *???*
+* `get_light_depth_bias(obj)` *???*
+* `get_light_intensity(obj)` *???*
+* `get_light_max_shadow_distance(obj)` *???*
+* `get_light_range(obj)` *???*
+* `get_light_shadow_map_size(obj)` *???*
+* `get_light_slope_scaled_depth_bias(obj)` *???*
+* `get_light_spot_angle(obj)` *???*
+* `get_light_spot_sharpness(obj)` *???*
+* `get_light_type(obj)` *???*
+* `hide_light(obj, hide)` *???*
+* `is_light(obj)` *???*
+* `is_light_hidden(obj)` *???*
+* `set_light_blur_shadow_map(obj, enable)` *???*
+* `set_light_cascade_count(obj, count)` *???*
+* `set_light_cast_shadow(obj, enable)` *???*
+* `set_light_color(obj, color, index)` *???*
+* `set_light_depth_bias(obj, value)` *???*
+* `set_light_flicker(obj, frequency, amplitude)` *???*
+* `set_light_intensity(obj, intensity)` *???*
+* `set_light_max_shadow_distance(obj, max_dist)` *???*
+* `set_light_pass_mask(obj, pass_mask)` *???*
+* `set_light_range(obj, range)` *???*
+* `set_light_shadow_map_size(obj, size)` *???*
+* `set_light_slope_scaled_depth_bias(obj, value)` *???*
+* `set_light_spot_angle(obj, angle)` *???*
+* `set_light_spot_sharpness(obj, sharpness)` *???*
+* `set_light_type(obj, type)` *???*
+
+## Particles
+
+* `fade_particles(obj, time)` *???*
+* `hide_particles(obj, hide)` *???*
+* `is_particle(obj)` *???*
+* `kill_particles(obj)` *???*
+* `reset_particles(obj)` *???*
+* `set_particle_system_opacity(obj, opacity)` *???*
+* `stop_particles(obj)` *???*
+
+## Animations
+
+* `cross_fade_anim(obj, name, fade, wrap_mode, use_diagonals)` *???*
+* `cross_fade_anim_and_resume_idle(obj, name, fade, use_diagonals)` *???*
+* `def_anim_events(filename, ...)` *???*
+* `enable_animator(obj, enable)` *???*
+* `end_wait_anim_event(obj, timeout)` *???*
+* `get_anim_event_time(obj, anim_name, event_name)` *???*
+* `get_anim_length(obj, name)` *???*
+* `get_anim_remaining(obj, name)` *???*
+* `get_anim_set_index(obj)` *???*
+* `get_anim_speed(obj, name)` *???*
+* `get_anim_time(obj, name)` *???*
+* `has_anim(obj, name)` *???*
+* `has_anim_in_current_set(obj, name)` *???*
+* `has_animator(obj)` *???*
+* `is_anim_playing(obj, name, check_diagonals)` *???*
+* `is_animator_enabled(obj)` *???*
+* `on_anim_event(obj, event_name, func)` *???*
+* `on_anim_finished(obj, anim_name, func, use_diagonals)` *???*
+* `play_anim(obj, name, wrap_mode, use_diagonals)` *???*
+* `play_anim_and_resume_idle(obj, name, use_diagonals)` *???*
+* `play_gesture(hero, gesture_anim, delay_in_seconds)` *???*
+* `sample_anim(obj, name, time)` *???*
+* `set_anim_loop_range(obj, name, loop_start, loop_end)` *???*
+* `set_anim_set(obj, anim_set_index)` *???*
+* `set_anim_speed(obj, name, speed)` *???*
+* `set_anim_time(obj, name, time)` *???*
+* `stop_anim(obj)` *???*
+
+## Effects
+
+* `double_ring_effect(mob)` *???*
+* `fan_effect(map, source_pos, target_pos)` *???*
+* `fire_wave_effect(map, origin, ring_velocity, duration, emission_rate)` *???*
+* `flicker_effect(obj, duration, hide_obj)` *???*
+* `ring_of_fury_effect(mob, brightness, fade_in)` *???*
+* `summon_effect(mobs, duration, speed)` *???*
+* `swirling_trails_effect(parent_obj, trail_texture, trail_color, duration, radius)` *???*
+* `teleport_effect(mob)` *???*
+* `unsummon_effect(mobs, duration, speed)` *???*
 
 ## Wait and Updates
 
+* `wait_anim(obj, name)` *???*
+* `wait_anim_event(obj, event_name, timeout)` *???*
 * `wait_fade()` *???*
 * `wait_pending_moves(map)` *???*
 * `wait_projectiles(map)` *???*
