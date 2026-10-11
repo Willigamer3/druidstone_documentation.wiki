@@ -243,14 +243,20 @@ Functions category lists :
 * `set_story_event(flag)` *???*
 
 ### Properties Battle
-* battle.start_time
-* battle.active
+* `battle.start_time` *Return the mission beginning playtime in seconds*
+* `battle.active` *Return a boolean value of the battle; false by default*
 
 ### Game State Properties
-* game_state.play_time *Return the game playtime in seconds*
-* game_state.difficulty
-* game_state.current_mission
-* game_state.gold
+* `game_state.play_time` *Return the game playtime in seconds*
+* `game_state.difficulty` *Return the game difficulty in value:*
+> [!NOTE]
+> | Value | Difficulty |
+> | :---: | :---: |
+> | -1 | easy |
+> | 0 | normal |
+> | 1 | hard |
+* `game_state.current_mission` "Return the game mission name string*
+* `game_state.gold` "Return the game amount of total gold accumulated by the player. Usefull for specific customisation merchant/item buy*
 
 ## World Map
 
