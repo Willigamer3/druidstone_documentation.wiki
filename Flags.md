@@ -308,6 +308,7 @@ Flags category lists :
 ## Fade
 > [!WARNING]
 > This flag is incomplete due to lack of documentation, several Fade flags are potentially missing.
+
 | FADE FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | FADE_IN | ??? |
@@ -318,6 +319,7 @@ Flags category lists :
 ## Music
 > [!WARNING]
 > This flag is incomplete due to lack of documentation, several Music flags are potentially missing.
+
 | MUSIC FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | MUSIC_PLAY_ONCE | ??? |
