@@ -12,6 +12,8 @@ Flags category lists :
 * [Move](#move)
 * [Ignore](#ignore)
 * [Say Line](#say-line)
+* [Fade](#fade)
+* [Music](#music)
 * [Color](#color)
 * [Trigger](#trigger)
 * [Spawn](#spawn)
@@ -24,7 +26,7 @@ Flags category lists :
 | MAP FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | M_OVERWORLD | ??? |
-| M_DARKNESS | Adds the darker ambient atmosphere to the level (doesn't add any fog or darkness plants to the map, doesn't change the music as well). Used often when Cancer appears |
+| M_DARKNESS | Adds the darker ambient atmosphere to the level (doesn't add any fog or darkness plants to the map, doesn't change the music as well). Used often when Cancer appears. If you want to introduce darkness with music and effects during battle, use `apply_darkness_to_map()` instead |
 | M_NONCOMBAT_ENCOUNTER | Removes the heroes action panels and end-turn button. You can't attack or hit targets, but you can endless walk and perform actions without any actions and movements points. Use this for your puzzle level |
 | M_ALLOW_LEAVING | Displays a button at the top that allows you to leave the level. COMMON ISSUE: you need to enabled 'M_NONCOMBAT_ENCOUNTER' to show the button |
 | M_NO_ABORTING | ??? |
@@ -70,8 +72,8 @@ Flags category lists :
 | F_INTERACT_ACTION  | Interacting with the object requires an action point (e.g. levers) |
 | F_DISABLED | Disable object. Disabled objects are pretty much ignored for all purposes except rendering |
 | F_HARD_BLOCKER | Prevent diagonal movement through the square occupied by the object. Does not apply for free-transformed objects |
-| F_PLACE_EDGE_BLOCKER | Block the edge of the square occupied by the object. Typically combined with snap_to = "edge" |
-| F_PLACE_CORNER_BLOCKER  | Block the corner of the square occupied by the object. Typically combined with snap_to = "vertex" |
+| F_PLACE_EDGE_BLOCKER | Block the edge of the square occupied by the object. Typically combined with `snap_to = "edge"` |
+| F_PLACE_CORNER_BLOCKER  | Block the corner of the square occupied by the object. Typically combined with `snap_to = "vertex"` |
 | F_AI_DESTROYABLE| ??? |
 | F_HIDE_CLOSEUP | The object is hidden during close-up camera if it is located between the camera and the heroes |
 | F_SECRET | The object is a secret, i.e. no tooltips etc. are shown for it |
@@ -302,6 +304,23 @@ Flags category lists :
 | SAY_LINE_DISABLE_OPT3 | Disable dialogue option 3 |
 | SAY_LINE_DISABLE_OPT4 | Disable dialogue option 4 |
 | SAY_LINE_NO_FOCUS | Don't focus camera |
+
+## Fade
+> [!WARNING]
+> This flag is incomplete due to lack of documentation, several Fade flags are potentially missing.
+| FADE FLAG | DESCRIPTION |
+| ------------- | ------------- |
+| FADE_IN | ??? |
+| FADE_OUT | ??? |
+| FADE_GUI | ??? |
+| FADE_AUDIO | ??? |
+
+## Music
+> [!WARNING]
+> This flag is incomplete due to lack of documentation, several Music flags are potentially missing.
+| MUSIC FLAG | DESCRIPTION |
+| ------------- | ------------- |
+| MUSIC_PLAY_ONCE | ??? |
 
 ## Color
 *You can use colour codes instead of hexadecimal values, but use a hexadecimal value if you want more specific colours. Flags for say_line(), say_line_async() and all the ctx hooks and GUI like confirm_use_item(), add_damage_text(), add_damage_text2(), image_button(), slider(), text_button(), fade(), fade_async() and reset_fade().*
