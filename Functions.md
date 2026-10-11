@@ -242,6 +242,16 @@ Functions category lists :
 > | value | nil, number, string, boolean or table | cyclic tables not supported! |
 * `set_story_event(flag)` *???*
 
+### Properties Battle
+* battle.start_time
+* battle.active
+
+### Game State Properties
+* game_state.play_time *Return the game playtime in seconds*
+* game_state.difficulty
+* game_state.current_mission
+* game_state.gold
+
 ## World Map
 
 * `def_site(def)` *Declares a new site. After declaration, the site needs to visualized on the world map using global `hook on_enter_world_map`*
@@ -1139,8 +1149,9 @@ Functions category lists :
 * `text_input(text, max_length, cursor_x)` *???*
 * `text_width(text, font)` *???*
 * `title_bar_width(text, font)` *???*
-* `tutorial_forest_awareness()` *???*
-* `tutorial_saves()` *???*
+* `tutorial_forest_awareness()` *Display tutorial box about spawners and reinforcements*
+* `tutorial_saves()` *Display tutorial box about autosave*
+* `unlock_achievement()` *Get achievement unlocked on Steam. Doesn't affect on mods*
 
 ## Camera
 
