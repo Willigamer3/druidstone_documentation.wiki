@@ -1,11 +1,9 @@
 Functions category lists :
 * ### 🧩 Main
   * [General Utilities](#general-utilities)
-  * [Game State](#game-state)
+  * [Map Utilities](#map-utilities)
   * [World Map](#world-map)
   * [Campaign and Missions](#campaign-and-missions)
-* ### 🗺️ Map & Level
-  * Directions
 * ### 🔄 Iterators
   * [Cell Iterators](#cell-iterators)
   * [AoE Iterators](#aoe-iterators)
@@ -27,36 +25,32 @@ Functions category lists :
   * [Animations](#animations)
   * [Effects](#effects)
 * ### 🎥 Interface
-  * Map Markers
-  * GUI
-  * Input
-  * Camera
-  * Audio
+  * [Map Markers](#map-markers)
+  * [GUI](#gui)
+  * [Camera](#camera)
+  * [Audio](#audio)
   * [Wait and Updates](#wait-and-updates)
-
---Manipulation--
---Others (need to be clasified)--
 
 ***
 ## General Utilities
 
 * `bool2str(value)` *???*
 * `check_bits(value, bits)` *Returns true when value has any of the bits defined by bits set to 1; otherwise false*
-```ruby
-assert(check_bits(3, 2))
-```
+>```ruby
+>assert(check_bits(3, 2))
+>```
 * `clear_bits(value, bits)` *Returns value with all bits defined by bits set to 0*
-```ruby
-assert(clear_bits(3, 2) == 1)
-```
+>```ruby
+>assert(clear_bits(3, 2) == 1)
+>```
 * `delay(ms)` *Blocks for ms milliseconds while keeping the game loop running*
 * `delay_call(f, ...)` *Provide a lambda to be executed later. E.g. counter-attacks are delayed until the previous action has been completed*
-```ruby
-function counter_attack(target, attacker)
-    -- ...
-end
-delay_call(counter_attack, target, attacker)
-```
+>```ruby
+>function counter_attack(target, attacker)
+>    -- ...
+>end
+>delay_call(counter_attack, target, attacker)
+>```
 * `delay_frames(frames)` *Blocks for a duration defined by frames while keeping the game loop running. The function blocks does not actually count frames, but instead how long the frames would be shown at 60 FPS*
 * `delta_time()` *Gets a number that specifies in seconds how much the time was advanced in the beginning of the frame. May differ from the wall clock due to the time multiplier. See `get_time_multiplier`*
 * `distance(x1, y1, x2, y2)` *Returns the manhattan distance between two map squares defined by the parameters. Does not take any kind of map blockers into account*
@@ -66,7 +60,10 @@ delay_call(counter_attack, target, attacker)
 * `get_time_multiplier()` *Returns the current time multiplier, which is usually 1. When the work for a new frame is started by the game, the current time returned by time() is advanced by the wall clock difference from last frame multiplied by the time multiplier*
 * `iff(cond, a, b)` *Returns a if cond is true; otherwise b*
 * `handle_text_substitutions(text)` *???*
-* `hex32str(x)`	*???*
+* `hex32str(x)` *???*
+* `load_texture(filename, format)` *???*
+* `load_texture_array(filename, width, height, array_size, format)` *???*
+* `print_msg(format, ...)` *???*
 * `random_range(range)` *???*
 * `register_hook(obj, event, callback, [check_validity])` *Registers a hook programmatically*\
 | Param | Description |
@@ -75,72 +72,167 @@ delay_call(counter_attack, target, attacker)
 | event | the name of the hook |
 | callback | the name of the callback as defined in the level script |
 | check_validity | When set to `true`, shows a warning if there is no such callback in the level script. Defaults to true |
-```ruby
--- A partial example from the Arken Temple
-nuala_escaped = false
-nuala_killed = false
-
-function on_init_map(map)
-    local nuala = find_obj(map, "nuala")
-    register_hook(nuala, "on_post_damage", "on_nuala_damaged")
-end
-
-function on_escape_from_battle(mob)
-    if mob.arch.name == "nuala" then nuala_escaped = true end
-end
-
-function on_nuala_damaged(mob, damage, damage_type)
-     -- called after nuala has been damaged; check if nuala is dead
-     if mob.hp == 0 and not nuala_escaped then
-          -- delay the call to flip the bit after the game is ready for action
-          delay_call(function() nuala_killed = true end)
-     end
-end
-
-function on_draw_objectives(map, ctx)
-     local status
-     if nuala_escaped then status = true end
-     if nuala_killed then status = false end
-     ctx.objective("protect_nuala", "Protect Nuala", status)
-     -- ...
-end
-```
+>```ruby
+>-- A partial example from the Arken Temple
+>nuala_escaped = false
+>nuala_killed = false
+>
+>function on_init_map(map)
+>    local nuala = find_obj(map, "nuala")
+>    register_hook(nuala, "on_post_damage", "on_nuala_damaged")
+>end
+>
+>function on_escape_from_battle(mob)
+>    if mob.arch.name == "nuala" then nuala_escaped = true end
+>end
+>
+>function on_nuala_damaged(mob, damage, damage_type)
+>     -- called after nuala has been damaged; check if nuala is dead
+>     if mob.hp == 0 and not nuala_escaped then
+>          -- delay the call to flip the bit after the game is ready for action
+>          delay_call(function() nuala_killed = true end)
+>     end
+>end
+>
+>function on_draw_objectives(map, ctx)
+>     local status
+>     if nuala_escaped then status = true end
+>     if nuala_killed then status = false end
+>     ctx.objective("protect_nuala", "Protect Nuala", status)
+>     -- ...
+>end
+>```
 * `remove_hook(obj, event)` *Removes a hook from an event programmatically*
 * `set_bits(value, bits)` *Returns value with bits defined by bits set to 1*
-```ruby
-assert(set_bits(4, 7) == 7)
-```
+>```ruby
+>assert(set_bits(4, 7) == 7)
+>```
 * `set_time_multiplier(time_mult)` *Sets the current time multiplier, which is usually 1. When the work for a new frame is started by the game, the current time returned by `time()` is advanced by the wall clock difference from last frame multiplied by the time multiplier*
 * `shuffle_table(t, rng)` *???*
 * `table_random(t)` *Returns an item from a random index of the array-like t. Returns nil for map-like tables*
 * `time()` *Returns the number of seconds elapsed since the game was started in game time. When the work for a new frame is started by the game, the time is advanced by the wall clock difference from last frame multiplied by the time multiplier*
 * `ui_name(what)` *Converts various game objects into a string that you can show on the user interface*
 * `unpack_xy(i, width)`	*Extracts x- and y-coordinates from a "packed" number:*
-```ruby
-local packed_coordinate = (mob.y * map.width) + mob.x
+>```ruby
+>local packed_coordinate = (mob.y * map.width) + mob.x
+>
+>-- use the packed coordinate e.g. as a hash map key:
+>locations[packed_coordinate] = true
+>-- ...
+>for xy in pairs(locations) do
+>     local x, y = unpack_xy(xy, map.width)
+>     -- do something
+>end
+>```
+* `warn(format, ...)` *???*
+* `warn_once(key, format, ...)` *???*
+* `wavelength_color(t)` *???*
 
--- use the packed coordinate e.g. as a hash map key:
-locations[packed_coordinate] = true
--- ...
-for xy in pairs(locations) do
-     local x, y = unpack_xy(xy, map.width)
-     -- do something
-end
-```
+### Directions
+* `add_dir45(dir, delta)` *
+* `dir_towards(dx, dy)` *
+* `dir_towards2(dx, dy)` *
+* `dxdy(dir)` *Returns dx,dy where:*
+> [!NOTE]
+> * dx specifies the x increment towards direction dir
+> * dy specifies the y increment towards direction dir
 
-## Game State
+>```ruby
+>local dx, dy = dxdy(4)  --> dx = 1, dy = -1
+>local dx, dy = dxdy(6)  --> dx = -1, dy = 1
+>```
+* `facing_to_angle(facing)` *Converts specified facing to radians. Does not normalize facing, so keep the value between [0,7]*
+* `is_cardinal_dir(dir)` *Returns true when dir is logically N, E, S or W, i.e. between [0,3]; otherwise false*
+* `is_diagonal_dir(dir)` *Returns true when dir is logically NE, SE, SW or NW, i.e. between [4,7]; otherwise false*
+* `is_left_turn(dir1, dir2)` *???*
+* `is_right_turn(dir1, dir2)` *???*
+* `octant(dx, dy)` *Converts deltas to a facing as defined by atan2 function*
+* `opposing_dir(dir)` *Returns the opposite direction of dir*
+* `relative_dir(dir1, dir2)` *Returns the relative direction in increments of 45 degrees when turning from dir1 to dir2. The return values are in range [-3,4] and correspond to following turns:*
+> [!NOTE]
+> | Parameter | Description |
+> | :---: | --- |
+> | Return Value | |
+> | -3 | turn 135 degrees counter-clockwise |
+> | -2 | turn 90 degrees counter-clockwise |
+> | -1 | turn 45 degrees counter-clockwise |
+> | 0 | no turn |
+> | 1 | turn 45 degrees clockwise |
+> | 2 | turn 90 degrees clockwise |
+> | 3 | turn 135 degrees clockwise |
+> | 4 | turn 180 degrees clockwise |
+* `which_corner(obj1, obj2)` *???*
+* `which_side(attacker, target)` *???*
+
+## Map Utilities
 
 * `apply_darkness_to_map(map, animated, switch_music)` *???*
+* `begin_cinematic(map)` *???*
 * `clear_darkness_from_map(map, animated)` *???*
+* `destroy_warts(map, x, y)` *???*
+* `end_cinematic(map)` *???*
+* `fade_room(map, room, show)` *???*
+* `fade_wall(x, y, speed)` *???*
+* `get_cell_flag(map, x, y, flag)` *???*
+* `get_cell_room(map, x, y)` *???*
+* `get_cover(map, x, y, facing)` *???*
+* `get_edge_blocker(map, x, y, facing)` *???*
+* `get_edge_blocker_forcefield(map, x, y, facing)` *???*
+* `get_edge_blocker_sight(map, x, y, facing)` *???*
+* `get_enemies_remaining(map)` *???*
+* `get_floor_height(map, x, y)` *???*
+* `get_fog_tile(map, x, y)` *???*
+* `get_move_cost(map, x, y)` *???*
+* `is_blocked(map, x, y, block_flags, [ignore_mobs], [ignore_obj])` *Returns true when the map coordinates given by x and y are blocked when considering block_flags; otherwise false*
+> [!NOTE]
+> | Parameter | Description |
+> | :---: | --- |
+> | map | |
+> | x | x of the map square to check |
+> | y | y of the map square to check |
+> | block_flags | what flags should be checked. See [Object Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#object) |
+> | ignore_mobs | when set to true, mobs are ignored during the check. Defaults to false. Optional |
+> | ignore_obj | when set, the object will be ignored from the check. Optional |
+* `is_move_blocked(map, x, y, size, dir, block_flags, [ignore_mob], [ignore_x], [ignore_y], [ignore_flags])` *Returns true, when an object of size size, with block flags block_flags can move from map square (x,y) to direction specified by dir; otherwise returns false*
+> [!NOTE]
+> | Parameter | Description |
+> | :---: | --- |
+> | map | |
+> | x | x coordinate of the starting location |
+> | y | y coordinate of the starting location |
+> | size | size of the moving object in squares (e.g. wood_troll -> 2) |
+> | dir | direction of movement. See facings |
+> | block_flags | what flags should be checked. See [Object Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#object) |
+> | ignore_mob | a mob, which should be ignored while checking. Optional |
+> | ignore_x | a map square, which should be ignored while checking. Optional |
+> | ignore_y | a map square, which should be ignored while checking. Optional |
+> | ignore_flags | Ignore stuff when making the check. See [Ignore Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#ignore). Optional |
+* `is_move_blocked2(mob, dir, [block_flags], [ignore_flags])` *Returns true when a mob specified by mob can move to direction dir*
+* `is_room_revealed(map, room)` *???*
+* `is_valid_cell(map, x, y)` *Returns true when the x,y coordinates are valid for the given map; otherwise false*
+* `kill_delayed(map)` *???*
+* `map_edge_world_pos(map, x, y, edge)` *???*
+* `map_timestamp(map)` *???*
+* `map_to_world(map, x, y)` *???*
+* `map_vertex_world_pos(map, x, y)` *???*
+* `reveal_map(map, show)` *???*
+* `reveal_room(map, room_number, show)` *???*
+* `sample_height(map, world_pos)` *Samples the floor height at the given world space coordinates taking heightmaps, platforms and (elevated) floors into account. Returns the height, i.e. the y in world coordinates, if something is found; otherwise 0.0*
+* `sample_height_with_radius(map, world_pos, [radius])` *Takes 5 samples of the floor height at the given world space coordinates + radius, taking heightmaps, platforms and (elevated) floors into account. Returns the maximum of found heights, i.e. the y in world coordinates, if something is found; otherwise 0.0*
+* `set_cell_flag(map, x, y, flag, value)` *???*
+* `set_cell_room(map, x, y, room)` *???*
+* `set_edge_blocker(map, x, y, facing, edge_width, value)` *???*
+* `set_fog_tile(map, x, y, tile)` *???*
+* `shoot_fireball(statue)` *???*
+* `shoot_projectile(map, projectile_type, origin, target, origin_bone_name)` *???*
+* `shoot_projectile_async(map, projectile_type, origin, target, origin_bone_name, hit_callback)` *???*
+
+### Game State
 * `clear_game_flag(flag)` *???*
 * `clear_story_event(flag)` *???*
-* `fade_room(map, room, show)` *???*
 * `get_game_flag(flag)` *???*
 * `get_registry(key)` *Retrieves a value from the persistent hashmap using the unique key. Returns nil if not defined. See also `set_registry`*
 * `get_story_event(flag)` *???*
-* `kill_delayed(map)` *???*
-* `reveal_map(map, show)` *???*
-* `reveal_room(map, room_number, show)` *???*
 * `set_game_flag(flag)` *???*
 * `set_registry(key)` *Stores a value to a persistent hashmap. Useful for storing mod specific state to savegames.*
 > [!NOTE]
@@ -152,7 +244,25 @@ end
 
 ## World Map
 
+* `def_site(def)` *Declares a new site. After declaration, the site needs to visualized on the world map using global `hook on_enter_world_map`*
+> ```ruby
+>-- define a new site on the world map
+>def_site{
+>	name = "testmod.test_site",
+>	ui_name = "O'Mighty Site of Testing",
+>}
+>
+>-- make alterations to the world map
+>register_global_hook("on_enter_world_map", function(map)
+>	local site = spawn("map_herb_plant", map, 0, 0, 0)
+>	register_named_obj(map, site, "testmod.test_site")
+>	set_world_pos3(site, 103.9435, 1.2914, -129.9235)
+>	set_world_rot_euler(site, 0.0, math.rad(39,4243), 0.0)
+>	set_obj_scale3(site, 0.45, 0.45, 0.45)
+>end)
+>```
 * `is_main_menu_map(map)` *???*
+* `is_world_map(map)` *Returns true if the player is currently on the world map; otherwise false*
 * `hide_site(map, site_name, hide)` *Hides a site on the world map; it cannot be viewed, nor can it be clicked for the missions window*
 * `reveal_site(map, site_name)` *Show a site on the world map. Generally used if the site has been previously hidden*
 * `get_site_ui_name(site)` *???*
@@ -160,6 +270,23 @@ end
 
 ## Campaign and Missions
 
+* `def_campaign(def)` *Declares a new campaign*
+* `def_mission(def)` *Declares a new mission*
+> ```ruby
+>def_mission{
+>	name = "testmod.test",
+>	site = "testmod.test_site",
+>	ui_name = "Test Mission",
+>	level_filename = "mod_data/levels/test.level",
+>	letter_text =
+>		"From: The devs\n" ..
+>		"To: To all modders\n" ..
+>		"Subject: Welcome!\n\n" ..
+>		"Welcome to modding Druidstone! We hope to see lots of cool mods in the coming months.",
+>	locked = false,
+>	loot = { "testmod.shovel", "testmod.t_shirt", "testmod.necklace" },	-- contents of the loot box
+>}
+>```
 * `complete_bonus_objective(mission_name, objective_id)` *???*
 * `complete_mission(difficulty, mission_name)` *???*
 * `find_mission(mission_name)` *???*
@@ -747,6 +874,7 @@ end
 
 ## Cards
 
+* `def_card(...)` *???*
 * `find_card(card_name)` *???*
 * `get_equipped_card(mob, slot)` *???*
 * `get_power_upgrades(hero_state, card_name)` *???*
@@ -874,6 +1002,7 @@ end
 * `set_model_material(obj, material)` *???*
 * `set_model_pass_mask(obj, pass_mask)` *???*
 * `set_model_pass_mask_bits(obj, pass_mask_bits)` *???*
+* `shb_node_position(node, x, y, z)` *???*
 
 ## Lights
 
@@ -912,6 +1041,7 @@ end
 
 ## Particles
 
+* `def_particles(def)` *???*
 * `fade_particles(obj, time)` *???*
 * `hide_particles(obj, hide)` *???*
 * `is_particle(obj)` *???*
@@ -942,6 +1072,7 @@ end
 * `on_anim_finished(obj, anim_name, func, use_diagonals)` *???*
 * `play_anim(obj, name, wrap_mode, use_diagonals)` *???*
 * `play_anim_and_resume_idle(obj, name, use_diagonals)` *???*
+* `play_custom_victory_anim(mob, anim_name)` *???*
 * `play_gesture(hero, gesture_anim, delay_in_seconds)` *???*
 * `sample_anim(obj, name, time)` *???*
 * `set_anim_loop_range(obj, name, loop_start, loop_end)` *???*
@@ -962,11 +1093,107 @@ end
 * `teleport_effect(mob)` *???*
 * `unsummon_effect(mobs, duration, speed)` *???*
 
+## Map Markers
+
+* `add_map_marker(map, x, y, [marker_type])` *Adds a map marker at x,y and returns it. marker_type must be either "default" or "attack"*
+* `fade_movement_marker(mob)` *???*
+* `get_map_marker(map, x, y)` *Gets a map marker at x, y; or nil if there is no map marker*
+* `hide_active_hero_marker(map)` *???*
+* `hide_movement_marker(mob)` *???*
+* `remove_map_marker(map, marker)` *Removes a map marker returned by `add_map_marker()`*
+* `remove_map_marker_at(map, x, y)` *Removes a map marker from map square x,y*
+* `remove_map_markers(map)` *Removes all map markers from the map*
+* `show_active_hero_marker(mob)` *???*
+* `show_movement_marker(mob, x, y)` *???*
+
+## GUI
+
+* `add_damage_text(text, obj, color, font, delay_in_seconds, flags)` *???*
+* `add_damage_text2(map, text, pos, color, font, delay_in_seconds, flags)` *???*
+* `checkbox(text, id, x, y, value, styles)` *???*
+* `confirm_dialog(title, text, ...)` *???*
+* `combobox(id, x, y, width, value, values, styles)` *???*
+* `focus_scroll_area(id, target_min, target_max, height, total_height)` *???*
+* `get_font(font_name)` *???*
+* `get_input_event()` *???*
+* `show_cursor()` *Displays the mouse cursor on the screen*
+* `hide_cursor()` *Disable the mouse cursor on the screen*
+* `hud_print(map, text, duration)` *Displays a central text (useful for new infos during mission)*
+* `image_button(id, image, hover_image, x, y, styles, scale, color)` *???*
+* `is_any_gui_item_hovered()` *???*
+* `is_modal_dialog_open()` *???*
+* `is_mouse_pressed(button)` *???*
+* `message(text, where, title_image, frame_type, num_options)` *???*
+* `message_box(title, text, paragraph_width, ...)` *Displays a central message box with title and buttons (useful for special rules mission)*
+* `mouse_rect(x, y, width, height)` *???*
+* `naming_dialog(mob)` *???*
+* `set_tooltip_text(text)` *Displays for a short time a text in a tooltip*
+* `slider(id, x, y, value, min_value, max_value, tooltip_format_func, tooltip_color)` *???*
+* `strip_text_formatting(text)` *???*
+* `subliminal_message(text, fade_in, fade_out, timeout)` *Displays a central text line with display time*
+* `substitute_reward_glyphs(rewards, grey)` *???*
+* `tab_button(text, x, y, width, selected, font, styles)` *???*
+* `talking_head(x, y, w, h, portrait, align, text)` *Displays an editable tooltip text and a portrait characters*
+* `text_button(text, x, y, width, styles, font, color, button_alpha)` *???*
+* `text_color(color)` *???*
+* `text_input(text, max_length, cursor_x)` *???*
+* `text_width(text, font)` *???*
+* `title_bar_width(text, font)` *???*
+* `tutorial_forest_awareness()` *???*
+* `tutorial_saves()` *???*
+
+## Camera
+
+* `camera_shake(intensity, duration)` *Causes the camera to shake. Duration value is in secondes*
+* `focus_camera(target, instant, wait_until_focused)` *???*
+* `focus_camera_to_group(targets, instant, wait_until_focused)` *???*
+* `get_camera_controls(boolean)` *???*
+* `get_camera_height()` *???*
+* `get_camera_mode()` *???*
+* `get_camera_target()` *???*
+* `play_camera_anim(mob, duration, title, camera_anim, flags, fov)` *???*
+* `play_camera_anim_async(map, fov, near, far, update_func)` *???*
+* `play_special_attack_anim(mob, title, camera_anim, duration)` *???*
+* `project_world_point(point)` *???*
+* `reset_camera()` *Resets the camera to default position*
+* `set_active_camera(camera)` *???*
+* `set_camera_angle(angle, instant)` *???*
+* `set_camera_controls(enable)` *???*
+* `set_camera_height(height, instant)` *???*
+* `set_camera_mode(mode)` *???*
+* `set_camera_target(obj, wait_until_focused)` *???*
+* `stop_camera_anim(map)` *???*
+* `smooth_lerp_camera(target, target_height, time)` *???*
+* `smooth_lerp_camera_async(map, target, target_height, time)` *???*
+
+## Audio
+
+* `def_audio_stream(name, filename, volume, loop_start_sec, loop_end_sec)` *???*
+* `def_sound(name, filename, volume, pitch, pitch_random)` *???*
+* `fade_music(time, volume)` *???*
+* `fade_music_async(time, volume)` *???*
+* `get_music_volume()` *???*
+* `is_sound(obj)` *???*
+* `is_sound_defined(name)` *???*
+* `set_music_volume(volume, mute)` *???*
+* `get_sfx_volume()` *???*
+* `set_sfx_volume(volume, mute)` *???*
+* `play_music(name, flags, fade_time_in_seconds)` *???*
+* `play_sound(name, flags)` *???*
+* `play_sound_stream(name, volume, loop)` *???*
+* `resume_music(flags)` *???*
+* `stop_music()` *???*
+* `stop_sound(handle)` *???*
+* `toggle_music()` *???*
+
 ## Wait and Updates
 
 * `wait_anim(obj, name)` *???*
 * `wait_anim_event(obj, event_name, timeout)` *???*
+* `wait_dialog()` *???*
 * `wait_fade()` *???*
+* `wait_fade_music()` *???*
+* `wait_input()` *???*
 * `wait_pending_moves(map)` *???*
 * `wait_projectiles(map)` *???*
 * `wait_spawnfx(map)` *???*
