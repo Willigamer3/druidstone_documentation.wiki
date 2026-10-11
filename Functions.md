@@ -1155,6 +1155,7 @@ Functions category lists :
 * `text_input(text, max_length, cursor_x)` *???*
 * `text_width(text, font)` *???*
 * `title_bar_width(text, font)` *???*
+* `tutorial_abilities()` **Display tutorial box about heroes abilities uses*
 * `tutorial_forest_awareness()` *Display tutorial box about spawners and reinforcements*
 * `tutorial_saves()` *Display tutorial box about autosave*
 * `unlock_achievement()` *Get achievement unlocked on Steam. Doesn't affect on mods*
