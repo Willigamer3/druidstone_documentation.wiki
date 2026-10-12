@@ -13,7 +13,7 @@ The cards in Druidstone are interface elements within a vast set of features for
 ### Every Cards Def
 * **name**: *the name of the object to define or replace*
 * **item_icon**: *number of icon index in the texture atlas (between 0-180 if vanilla icon)
-* **icon_texture**: *(optional) filename of the icon atlas. Icons are 75×75 and the width and height of the atlas must be multiple of icon size*
+* **icon_texture**: *(optional) filename of the icon atlas. Icons are 85×85 and the width and height of the atlas must be multiple of icon size*
 > [!IMPORTANT]
 > Use the `load_texture()` source code to enable the icon to be displayed: E.g. `load_texture("mod_data/textures/your_atlas_items.png", "rgba8")`
 * **flags**: *view [Item Flags (IF)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#item)*
