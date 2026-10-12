@@ -118,7 +118,7 @@ powers = {{ id = "extra_poison_damage", name = "Poisoned: +1 damage", cost = 0, 
 * `power_armor_bonus(value, gem_value)` *increases the armor of the hero*
 * `power_health_bonus(value, gem_value)` *increases the health of the hero*
 
-* `power_equip_ability(string, gem_value)` *add a new effect to use*
+* `power_equip_ability(string, number, gem_value)` *add a new effect to use*
 * `power_add_uses(string, number, gem_value)` *increases the number of an effect*
 * `power_add_uses_per_gem(value)` *ability increases per gems spent (can be nil)*
 * `power_inflict(flags, gem_value)` *view [Conditions (C)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition), inflicts a condition on an enemy*
