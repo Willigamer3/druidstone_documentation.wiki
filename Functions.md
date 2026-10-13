@@ -305,7 +305,7 @@ Functions category lists :
 >```
 
 > [!NOTE]
-> If you want to create several missions on your website, use `next_mission` so that you can add missions one after the other and link them together:
+> If you want to create several missions on your site, use `next_mission` so that you can add missions one after the other and link them together:
 >```ruby
 >def_mission{
 >	name = "$mod.first_mission", 
