@@ -853,7 +853,7 @@ Functions category lists :
 
 * `def_card(...)` *???*
 * `find_card(card_name)` *???*
-* `get_equipped_card(mob, slot)` *Returns the name of the card in the assigned slot, here is the list of ItemSlot:*
+* `get_equipped_card(mob, slot)` *Returns the name of the card in the assigned slot, or nil if there is no card in the slot. Here is the list of ItemSlot:*
 > [!NOTE]
 > | Slot | Inventory |
 > | :---: | --- |
