@@ -656,7 +656,7 @@ Functions category lists :
 * `clear_mob_flag(obj, flag)` *Clears the mob flag specified by flag for mob. See [Mob Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#mob)*
 * `clear_all_conditions(mob)` *Clears all conditions from mob*
 * `clear_condition(mob, cond, [silent])` *Clears condition cond from mob. Set silent to true to skip audiovisual side-effects related to clearing the condition in question. See [conditions](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition)*
-* `condition_zdescription(condition, value)` *???*
+* `condition_description(condition, value)` *Displays the description of the condition as text, the value represents the duration in rounds*
 * `get_accessory(mob)` *???*
 * `get_arch_item(mob, item_name)` *???*
 * `get_armor(mob)` *???*
@@ -864,6 +864,13 @@ Functions category lists :
 > | 5-16 | abilities |
 * `get_power_upgrades(hero_state, card_name)` *???*
 * `get_card(card_name)` *???*
+* `is_power_activated2(mob, ability_name)` *Return whether the power id is activated by using gem(s)*
+> ```ruby
+>-- merge the card name and the id power together i.e:
+>-- name: "cure"
+>-- id power: "heal_bonus"
+>is_power_activated2(mob, "cure_heal_bonus")
+>```
 * `item_price(card_name)` *???*
 * `card_description(card, mob_opt, strip_line_breaks, focused)` *???*
 
