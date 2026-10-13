@@ -1177,9 +1177,9 @@ Functions category lists :
 * `get_camera_height()` *???*
 * `get_camera_mode()` *???*
 * `get_camera_target()` *???*
-* `play_camera_anim(mob, duration, title, camera_anim, flags, fov)` *???*
+* `play_camera_anim(mob, duration, title, camera_anim, flags, fov)` *Set the camera to a close-up view of the mob. The `camera_anim` knowns are "isometric", "none", "null", "pan", "rotate" and "zoom"*
 * `play_camera_anim_async(map, fov, near, far, update_func)` *???*
-* `play_special_attack_anim(mob, title, camera_anim, duration)` *???*
+* `play_special_attack_anim(mob, title, camera_anim, duration)` *Set the camera to a close-up view of the mob with ability attack marker. Use this for custom heroes' attack ability. The `camera_anim` knowns are "isometric", "none", "null", "pan", "rotate" and "zoom"; `rotate` is defined by default*
 * `project_world_point(point)` *???*
 * `reset_camera()` *Resets the camera to default position*
 * `set_active_camera(camera)` *???*
