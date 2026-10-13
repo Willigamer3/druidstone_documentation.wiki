@@ -15,8 +15,8 @@ Functions category lists :
   * [Mobs](#mobs)
   * [Spawners and Reinforcements](#spawners-and-reinforcements)
   * [Heroes](#heroes)
-  * [Inventories](#inventories)
   * [Cards](#cards)
+  * [Inventories](#inventories)
   * [Implementing Abilities](#implementing-abilities)
 * ### 🏕️​ Rendering & Visual
   * [Models](#models)
@@ -849,6 +849,24 @@ Functions category lists :
 * `unscabbard_weapons_async(mob)` *Make mob pull out the weapons with an animation. Works properly only for main player characters. This function exits on the same frame*
 * `init_hero_equipment(mob)` *???*
 
+## Cards
+
+* `def_card(...)` *???*
+* `find_card(card_name)` *???*
+* `get_equipped_card(mob, slot)` *Returns the name of the card in the assigned slot, here is the list of ItemSlot:*
+> [!NOTE]
+> | Slot | Inventory |
+> | :---: | --- |
+> | 1 | left hand |
+> | 2 | right hand |
+> | 3 | armor |
+> | 4 | accessory |
+> | 5-16 | abilities |
+* `get_power_upgrades(hero_state, card_name)` *???*
+* `get_card(card_name)` *???*
+* `item_price(card_name)` *???*
+* `card_description(card, mob_opt, strip_line_breaks, focused)` *???*
+
 ## Inventories
 
 * `add_inventory(inventory, item_name, count, insert_front)` *???*
@@ -887,16 +905,6 @@ Functions category lists :
 * `set_new_arrival(item_name, value)` *For showing/disabling new arrival indicator on cards in merchant dialog, value should be true or false*
 * `sort_inventory(inventory)` *???*
 * `spend_inventory(inventory, item_name, count, remove_when_depleted)` *???*
-
-## Cards
-
-* `def_card(...)` *???*
-* `find_card(card_name)` *???*
-* `get_equipped_card(mob, slot)` *???*
-* `get_power_upgrades(hero_state, card_name)` *???*
-* `get_card(card_name)` *???*
-* `item_price(card_name)` *???*
-* `card_description(card, mob_opt, strip_line_breaks, focused)` *???*
 
 ## Implementing Abilities
 
