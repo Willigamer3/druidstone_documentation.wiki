@@ -303,6 +303,41 @@ Functions category lists :
 >	loot = { "testmod.shovel", "testmod.t_shirt", "testmod.necklace" },	-- contents of the loot box
 >}
 >```
+
+> [!NOTE]
+> If you want to create several missions on your website, use `next_mission` so that you can add missions one after the other and link them together:
+>```ruby
+>def_mission{
+>	name = "$mod.first_mission", 
+>	site = "$mod.globally_defined_site",
+>	ui_name = "Surface",
+>	level_filename = "mod_data/levels/surface.level",
+>	letter_text = "From: XXX\n" ..
+>	"To: YYY\n" ..
+>	"Subject: Druidstone modders are being stored underground.\n\n" ..
+>	"Thats why no mew mods!!!",
+>	next_mission = "$mod.second_mission",
+>	locked = false,
+>}
+>
+>def_mission{
+>	name = "$mod.second_mission",
+>	site = "$mod.globally_defined_site",
+>	ui_name = "Modders Prison",
+>	level_filename = "mod_data/levels/modders_prison.level", 
+>	next_mission = "you get it, right?",
+>	locked = false,
+>}
+>```
+
+> [!TIP]
+> You can also create a table within the letter so that you can generate multiple pages, enabling you to create longer texts:
+>```ruby
+>letter_text = {
+>	"Subject: Let's introduce some pages!\n\n" ..
+>	"Hello, i'm the 1st page!", "I'm the 2nd page now! get it?"
+>}
+>```
 * `complete_bonus_objective(mission_name, objective_id)` *???*
 * `complete_mission(difficulty, mission_name)` *???*
 * `find_mission(mission_name)` *???*
