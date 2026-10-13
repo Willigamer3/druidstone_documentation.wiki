@@ -1132,7 +1132,7 @@ Functions category lists :
 
 ## GUI
 
-* `add_damage_text(text, obj, color, font, delay_in_seconds, flags)` *???*
+* `add_damage_text(text, obj, [color], [font], [delay_in_seconds], [flags])` *???*
 * `add_damage_text2(map, text, pos, color, font, delay_in_seconds, flags)` *???*
 * `checkbox(text, id, x, y, value, styles)` *???*
 * `confirm_dialog(title, text, ...)` *???*
@@ -1177,7 +1177,7 @@ Functions category lists :
 * `get_camera_height()` *???*
 * `get_camera_mode()` *???*
 * `get_camera_target()` *???*
-* `play_camera_anim(mob, duration, title, camera_anim, flags, fov)` *Set the camera to a close-up view of the mob. The `camera_anim` knowns are "isometric", "none", "null", "pan", "rotate" and "zoom"*
+* `play_camera_anim(mob, duration, title, [camera_anim], [flags], [fov])` *Set the camera to a close-up view of the mob. The `camera_anim` knowns are "isometric", "none", "null", "pan", "rotate" and "zoom"*
 * `play_camera_anim_async(map, fov, near, far, update_func)` *???*
 * `play_special_attack_anim(mob, title, camera_anim, duration)` *Set the camera to a close-up view of the mob with ability attack marker. Use this for custom heroes' attack ability. The `camera_anim` knowns are "isometric", "none", "null", "pan", "rotate" and "zoom"; `rotate` is defined by default*
 * `project_world_point(point)` *???*
