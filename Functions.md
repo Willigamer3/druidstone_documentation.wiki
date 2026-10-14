@@ -899,10 +899,11 @@ Functions category lists :
 > | 5-16 | abilities |
 * `get_power_upgrades(hero_state, card_name)` *Returns the number of power/upgrades the card has*
 * `get_card(card_name)` *???*
+* `is_power_activated(hero_state, ability_name)` *Return whether the power id is activated by using gem(s)*
 * `is_power_activated2(mob, ability_name)` *Return whether the power id is activated by using gem(s)*
 > ```ruby
 >-- merge the card name and the id power together i.e:
->-- name: "cure"
+>-- ability name: "cure"
 >-- id power: "heal_bonus"
 >is_power_activated2(mob, "cure_heal_bonus")
 >```
