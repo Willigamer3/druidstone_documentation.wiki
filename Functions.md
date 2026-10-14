@@ -861,7 +861,7 @@ Functions category lists :
 * `get_enabled_hero_count()` *???*
 * `get_xp_for_next_level(current_level)` *???*
 * `get_persistent_hero_state(name)` *???*
-* `get_total_ability_uses(hero_state, ability_name, add_power_bonuses)` *???*
+* `get_total_ability_uses(hero_state, ability_name, add_power_bonuses)` *Returns the number of remaining uses the card has*
 * `is_active_hero(mob)` *Returns true when mob is the active hero; otherwise false*
 * `is_any_hero_alive()` *Returns true when there is a non-petrified hero in the party with positive HP; otherwise false. Guest stars, i.e. summoned PCs / NPCs do not count (Stirling, the Shido...)*
 * `is_hero(mob)` *Returns true when mob is in the party; otherwise false*
@@ -897,7 +897,7 @@ Functions category lists :
 > | 3 | armor |
 > | 4 | accessory |
 > | 5-16 | abilities |
-* `get_power_upgrades(hero_state, card_name)` *???*
+* `get_power_upgrades(hero_state, card_name)` *Returns the number of power/upgrades the card has*
 * `get_card(card_name)` *???*
 * `is_power_activated2(mob, ability_name)` *Return whether the power id is activated by using gem(s)*
 > ```ruby
