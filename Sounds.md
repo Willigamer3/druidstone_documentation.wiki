@@ -2,7 +2,12 @@ List of predefined sounds
 
 ### A
 "action_surge"\
-"ankh"
+"ankh"\
+"archdruid_hologram"\
+"arken_puzzle_cube_move"\
+"arken_statue_talk"\
+"arken_temple_ritual"\
+"asylum_clone"
 
 ### B
 "bandage"\
@@ -13,6 +18,10 @@ List of predefined sounds
 "basilisk_die"\
 "basilisk_move"\
 "basilisk_petrify"\
+"basilisk_scream"\
+"beacon_ignition"\
+"bird_chirp1"\
+"bird_chirp2"\
 "blackroot_spitter_attack"\
 "blackroot_spitter_damaged"\
 "blackroot_spitter_die"\
@@ -26,6 +35,7 @@ List of predefined sounds
 "boar_small_move"\
 "bolt"\
 "bolt_hit"\
+"bomb_barrel_deactivate"\
 "bomb_damaged"\
 "bomb_die"\
 "bomb_move"\
@@ -34,6 +44,7 @@ List of predefined sounds
 "book_mimic_die"\
 "book_mimic_move"\
 "bow"\
+"brick_fall"\
 "buy"
 
 ### C
@@ -49,6 +60,7 @@ List of predefined sounds
 "centipede_large_damaged"\
 "centipede_large_die"\
 "centipede_large_move"\
+"chain_lock_open"\
 "chest_open"\
 "click"\
 "coin"\
@@ -69,6 +81,7 @@ List of predefined sounds
 "darkness_orb_damaged"\
 "darkness_orb_die"\
 "darkness_orb_raise_undead"\
+"defence_crystal_beam"\
 "dire_wolf_attack"\
 "dire_wolf_damaged"\
 "dire_wolf_die"\
@@ -77,10 +90,17 @@ List of predefined sounds
 "dispel_bomb"\
 "door_open_prison"\
 "door_open_metal"\
+"drelgroth_scream"\
+"drelgroth_scream_angry"\
+"druidstone_shatter"\
 "dryad_damaged"\
-"dryad_die"
+"dryad_die"\
+"dungeon_collapse"\
+"dungeon_rumble"\
 
 ### E
+"electric_arc"\
+"electricity_off"\
 "eoten_attack"\
 "eoten_damaged"\
 "eoten_die"\
@@ -95,9 +115,12 @@ List of predefined sounds
 "eoten_shaman_damaged"\
 "eoten_shaman_die"\
 "eoten_shaman_move"\
+"escape1_gear_up"\
+"escape1_scream"\
 "explosion"
 
 ### F
+"fire_ignition"\
 "fireball"\
 "fireball_hit"\
 "flame_mihr"\
@@ -110,26 +133,29 @@ List of predefined sounds
 "gelatinus_damaged"\
 "gelatinus_die"\
 "gelatinus_move"\
-"gem"
+"gem"\
+"generic_spell_evil"
 
 ### H
 "hand_crossbow"\
 "haste"\
 "hero_damaged"\
 "hero_die"\
+"hit"\
 "human_guard_attack"\
 "human_guard_damaged"\
 "human_guard_die"\
 "human_guard_move"
 
 ### I
-"hit"\
 "ice"\
 "ice_demon_attack"\
 "ice_demon_cast"\
+"ice_demon_collapse"\
 "ice_demon_damaged"\
 "ice_demon_die"\
 "ice_demon_move"\
+"ice_demon_roar"\
 "ignited"\
 "imp_attack"\
 "imp_damaged"\
@@ -150,7 +176,9 @@ List of predefined sounds
 "larva_die"\
 "larva_move"\
 "larva_suck"\
+"leo_tumble"\
 "librarians_book"\
+"librarians_book_effect"\
 "lightning"\
 "lure"\
 "lure_fernos"
@@ -160,9 +188,15 @@ List of predefined sounds
 "mad_eye_damaged"\
 "mad_eye_die"\
 "mad_eye_move"\
+"mad_eye_roulette"\
 "mage_damaged"\
 "mage_die"\
+"man_in_black_teleport"\
+"mansion_basement_rumble"\
+"mansion_earthquake"\
+"map_zoom"\
 "menhir_shards"\
+"monster_spawn"\
 "move"\
 "move_water"\
 "move_water_enter"
@@ -179,10 +213,14 @@ List of predefined sounds
 "nuala_die"
 
 ### O
+"oghma_laugh"\
+"oghma_rumble"\
+"open_sarcophagus"
 
 ### P
 "pendant"\
 "pocket_watch"\
+"portal_enter"\
 "portal_spawn"\
 "potion"\
 "power_attack"\
@@ -204,7 +242,8 @@ List of predefined sounds
 "red_priest_die"\
 "red_priest_move"\
 "revive"\
-"reward"
+"reward"\
+"rock_fall_medium"
 
 ### S
 "scorpion_attack"\
@@ -212,14 +251,19 @@ List of predefined sounds
 "scorpion_die"\
 "scorpion_move"\
 "scroll"\
+"secret_bridge"\
+"secret_door_open"\
+"shido_adventurer_move"\
 "shido_attack"\
 "shido_damaged"\
 "shido_die"\
 "shido_move"\
-"shido_adventurer_move"\
+"shido_rescued"\
 "shido_summon_damaged"\
 "shido_summon_die"\
 "shido_summon_move"\
+"shido_thanks"\
+"shido_transmission"\
 "shield"\
 "shield_hit"\
 "shock_hit"\
@@ -247,12 +291,14 @@ List of predefined sounds
 "slug_move"\
 "sorceress_attack"\
 "sorceress_damaged"\
+"sorceress_defeated"\
 "sorceress_die"\
 "sorceress_move"\
 "sorceress_true_form_attack"\
 "sorceress_true_form_cast"\
 "sorceress_true_form_damaged"\
 "sorceress_true_form_move"\
+"sorceress_true_scream"\
 "spawnling_attack"\
 "spawnling_damaged"\
 "spawnling_die"\
@@ -261,6 +307,8 @@ List of predefined sounds
 "spawnling_spear_damaged"\
 "spawnling_spear_die"\
 "spawnling_spear_move"\
+"spectator_spawn"\
+"spectator_teleport"\
 "stalker_attack"\
 "stalker_damaged"\
 "stalker_die"\
@@ -272,6 +320,7 @@ List of predefined sounds
 ### T
 "tear_of_aether"\
 "teleport"\
+"tetra_placement"\
 "throw"
 
 ### U
