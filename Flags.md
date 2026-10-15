@@ -315,6 +315,7 @@ Flags category lists :
 | FADE_OUT | ??? |
 | FADE_GUI | ??? |
 | FADE_AUDIO | ??? |
+| FADE_BLACK | ??? |
 
 ## Music
 > [!WARNING]
@@ -322,7 +323,10 @@ Flags category lists :
 
 | MUSIC FLAG | DESCRIPTION |
 | ------------- | ------------- |
+| MUSIC_FADE_IN | ??? |
+| MUSIC_FADE_OUT | ??? |
 | MUSIC_PLAY_ONCE | ??? |
+| MUSIC_CROSSFADE | ??? |
 
 ## Color
 *You can use colour codes instead of hexadecimal values, but use a hexadecimal value if you want more specific colours. Flags for say_line(), say_line_async() and all the ctx hooks and GUI like confirm_use_item(), add_damage_text(), add_damage_text2(), image_button(), slider(), text_button(), fade(), fade_async() and reset_fade().*
