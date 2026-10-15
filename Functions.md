@@ -887,7 +887,7 @@ Functions category lists :
 ## Cards
 
 * `def_card(...)` *???*
-* `find_card(card_name)` *???*
+* `find_card(card_name)` *Return the table of the card, like `get_card()`*
 * `get_equipped_card(mob, slot)` *Returns the name of the card in the assigned slot, or nil if there is no card in the slot. Here is the list of ItemSlot:*
 > [!NOTE]
 > | Slot | Inventory |
@@ -898,7 +898,7 @@ Functions category lists :
 > | 4 | accessory |
 > | 5-16 | abilities |
 * `get_power_upgrades(hero_state, card_name)` *Returns the number of power/upgrades the card has*
-* `get_card(card_name)` *???*
+* `get_card(card_name)` *Return the table of the card, like `find_card()`*
 * `is_power_activated(hero_state, ability_name)` *Return whether the power id is activated by using gem(s)*
 * `is_power_activated2(mob, ability_name)` *Return whether the power id is activated by using gem(s)*
 > ```ruby
@@ -907,7 +907,7 @@ Functions category lists :
 >-- id power: "heal_bonus"
 >is_power_activated2(mob, "cure_heal_bonus")
 >```
-* `item_price(card_name)` *???*
+* `item_price(card_name)` *Return the price value of the card*
 * `card_description(card, mob_opt, strip_line_breaks, focused)` *???*
 
 ## Inventories
@@ -945,7 +945,7 @@ Functions category lists :
 * `has_inventory(inventory, item_name)` *???*
 * `remove_inventory(inventory, item_name, count, remove_when_depleted)` *???*
 * `set_inventory(inventory, item_name, count, remove_when_depleted, insert_front)` *???*
-* `set_new_arrival(item_name, value)` *For showing/disabling new arrival indicator on cards in merchant dialog, value should be true or false*
+* `set_new_arrival(item_name, boolean)` *For showing/disabling new arrival indicator on cards in merchant dialog*
 * `sort_inventory(inventory)` *???*
 * `spend_inventory(inventory, item_name, count, remove_when_depleted)` *???*
 
