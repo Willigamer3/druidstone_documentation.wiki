@@ -254,3 +254,5 @@ corruptaby5:::foobarcorruptabyss
 corruptaby6:::foobarcorruptabyss
 trialcustom3:::foobarcorruptabyss
 classDef foobarcorruptabyss stroke:#DF00E3
+```
+<img width="20" height="20" alt="power_gem" src="https://github.com/user-attachments/assets/2154ddff-1ac9-49f9-9e56-bab4a724ec5f" />
