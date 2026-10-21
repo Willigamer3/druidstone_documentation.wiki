@@ -5,7 +5,6 @@
 * [Hooks](https://github.com/Willigamer3/druidstone_documentation/wiki/Hook)
 
 # Assets
-* [Diagram](https://github.com/Willigamer3/druidstone_documentation/wiki/Diagram)
+* [Sites & Missions](https://github.com/Willigamer3/druidstone_documentation/wiki/Sites-&-Missions)
 * [Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags)
-* Missions
 * [Sounds](https://github.com/Willigamer3/druidstone_documentation/wiki/Sounds)
