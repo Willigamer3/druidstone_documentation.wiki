@@ -1,3 +1,4 @@
+<img width="20" height="20" alt="power_gem" src="https://github.com/user-attachments/assets/2154ddff-1ac9-49f9-9e56-bab4a724ec5f" />
 Here is a timeline of the missions throughout the game; the further down you go, the closer you get to the end of the game, following the main storyline. You can also hover your mouse over the sites/missions to reveal a tooltip containing various details about the levels. The timeline also includes mods that follow the game’s storyline (thus excluding any mods that do not require you to complete specific ingame missions)\
 *You can also use the buttons on the sides to scroll, zoom and move through the timeline*
 ### Legend:
@@ -254,5 +255,3 @@ corruptaby5:::foobarcorruptabyss
 corruptaby6:::foobarcorruptabyss
 trialcustom3:::foobarcorruptabyss
 classDef foobarcorruptabyss stroke:#DF00E3
-
-<img width="20" height="20" alt="power_gem" src="https://github.com/user-attachments/assets/2154ddff-1ac9-49f9-9e56-bab4a724ec5f" />
