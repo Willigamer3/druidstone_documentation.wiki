@@ -65,13 +65,15 @@ Functions category lists :
 * `load_texture_array(filename, width, height, array_size, format)` *???*
 * `print_msg(format, ...)` *???*
 * `random_range(range)` *???*
-* `register_hook(obj, event, callback, [check_validity])` *Registers a hook programmatically*\
-| Param | Description |
-| :---: | --- |
-| obj | the name of the object |
-| event | the name of the hook |
-| callback | the name of the callback as defined in the level script |
-| check_validity | When set to `true`, shows a warning if there is no such callback in the level script. Defaults to true |
+* `register_hook(obj, event, callback, [check_validity])` *Registers a hook programmatically*
+> [!NOTE]
+> | Param | Description |
+> | :---: | --- |
+> | obj | the name of the object |
+> | event | the name of the hook |
+> | callback | the name of the callback as defined in the level script |
+> | check_validity | When set to `true`, shows a warning if there is no such callback in the level script. Defaults to true |
+
 >```ruby
 >-- A partial example from the Arken Temple
 >nuala_escaped = false
