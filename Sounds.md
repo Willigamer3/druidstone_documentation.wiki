@@ -244,7 +244,8 @@ List of predefined sounds
 "red_priest_move"\
 "revive"\
 "reward"\
-"rock_fall_medium"
+"rock_fall_medium"\
+"rock_fall_large"
 
 ### S
 "scorpion_attack"\
