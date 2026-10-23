@@ -96,7 +96,7 @@ List of predefined sounds
 "dryad_damaged"\
 "dryad_die"\
 "dungeon_collapse"\
-"dungeon_rumble"\
+"dungeon_rumble"
 
 ### E
 "electric_arc"\
@@ -215,6 +215,7 @@ List of predefined sounds
 ### O
 "oghma_laugh"\
 "oghma_rumble"\
+"oghma_ticking"\
 "open_sarcophagus"
 
 ### P
