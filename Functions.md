@@ -647,6 +647,18 @@ Functions category lists :
 * `shake_obj(obj, intensity, duration)` *???*
 * vshatter_forcefield(obj)` *???*
 * `spawn(obj_type, [map], [x], [y], [facing], [id], [respawn_obj], [spawn_flags])` *Spawns an object and returns the new instance*
+> [!NOTE]
+> | Parameter | Description |
+> | :---: | --- |
+> | obj_type | The name of the object to spawn |
+> | map | The map instance where the object spawned. Optional when x and y are not given |
+> | x | coordinate of the map square where object's pivot is placed. Optional |
+> | y | coordniate of the map square where object's pivot is placed. Optional |
+> | facing | The facing of the spawned object. Set to -1 for random orientation. Optional |
+> | id | Set to nil |
+> | respawn_obj | Set to nil |
+> | spawn_flags | See [Spawn Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#spawn) |
+
 > ```ruby
 >local skelly1 = spawn("skeleton")    -- spawn a skeleton next to the active hero
 >local skelly2 = spawn("skeleton", map, some_x, some_y)  -- spawn skeleton on map at some_x, some_y
@@ -1182,6 +1194,8 @@ Functions category lists :
 * `checkbox(text, id, x, y, value, styles)` *???*
 * `confirm_dialog(title, text, ...)` *???*
 * `combobox(id, x, y, width, value, values, styles)` *???*
+* `fade(target, time, color, flags)` *???*
+* `fade_async(target, time, color, flags)` *???*
 * `focus_scroll_area(id, target_min, target_max, height, total_height)` *???*
 * `get_font(font_name)` *???*
 * `get_input_event()` *???*
