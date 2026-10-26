@@ -15,6 +15,7 @@ Flags category lists :
 * [Fade](#fade)
 * [Music](#music)
 * [Color](#color)
+* [GUI](#gui)
 * [Trigger](#trigger)
 * [Spawn](#spawn)
 * [Spawner Group](#spawner-group)
@@ -22,7 +23,7 @@ Flags category lists :
 
 ***
 ## Level
-*Flags for get_game_flag() and set_game_flag() are:*
+*Flags for `get_game_flag()` and `set_game_flag()` are:*
 | MAP FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | M_OVERWORLD | ??? |
@@ -41,14 +42,14 @@ Flags category lists :
 | M_NO_AUTOSAVE | Prevents automatic saving at the start of a level/battle |
 | M_DISABLE_ALT | Prevents the Alt key from being used to display the additional-level interfaces |
 | M_NO_FOG_CLOSE_UP | ??? |
-| M_STIRLING_SOMMONED | ??? |
+| M_STIRLING_SUMMONED | ??? |
 | M_REWIND_AVAILABLE | ??? |
 | M_AI_PRESERVE_BARRELS | Prevents AIs targets your heroes if they’re close to an explosive barrel (to be honest, I’ve never actually been able to test this properly) |
 | M_NO_VICTORY_TEXT | Prevents the victory or defeat text from appearing, but still plays the heroes victory animations and the music |
 | M_NO_REEQUIP | Prevents the Re-Equip button from being used when paused |
 
 ## Object
-*Flags for clear_flag(), get_flag() and set_flag() are:*
+*Flags for `clamp_path()`, `find_path()`, `check_los()`, `los_raycast()`, `random_location()`, `random_location_in_room()`, `random_location_near()`, `random_location_within_range()`, `is_blocked()`, `is_move_blocked()`, `is_move_blocked2()`, `aoe_cone_cells()`, `mob_block_flags()`, `clear_flag()`, `get_flag()` and `set_flag()` are:*
 | OBJECT FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | F_ACTIVATED  | Set when an interactive object like "lever" has been activated |
@@ -87,7 +88,7 @@ Flags category lists :
 | F_BLOCK_HAZARD | The object is hazardous and AI should avoid it if possible. E.g. caltrops |
 
 ## Mob
-*Flags for clear_mob_flag(), get_mob_flag(), set_mob_flag() and kill_mob() are:*
+*Flags for `clear_mob_flag()`, `get_mob_flag()`, `set_mob_flag()` and `kill_mob()` are:*
 | MOB FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | MF_IMMUNE_GOLDSMITH_APRON | Mob already attacked a hero with goldsmith's apron so don't drop more gold |
@@ -123,6 +124,7 @@ Flags category lists :
 | MF_IMMUNE_BACKSTAB | ??? |
 
 ## AI
+*Flags for `clear_ai_flag`, `get_ai_flag()`, `set_ai_flag()` and ai_flags from `def_mob(def)` are:*
 | AI FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | AI_DISABLE | The mob's brain is deactivate, can't act, move or attack |
@@ -134,7 +136,7 @@ Flags category lists :
 | AI_IMMOBILE | The mob cannot moving, but can still perform actions |
 
 ## Item
-*Flags for found_item_type() are:*
+*Used for `found_item_type()`. Mainly for definitions like cards items-abilities and attacks:*
 | ITEM FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | IF_CONSUMABLE | Spend the item from inventory when it is used |
@@ -164,6 +166,7 @@ Flags category lists :
 | IF_CAP_BITS | IF_LIGHT_WEAPON + IF_HEAVY_WEAPON + IF_BOW + IF_STAFF + IF_MAGE_ARMOR + IF_NINJA_ARMOR |
 
 ## Target
+*Flags for `choose_target()` and `choose_multiple_targets()` are:*
 | TARGET FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | TARGET_MOB | Target square must contain a mob |
@@ -199,7 +202,7 @@ Flags category lists :
 | TARGET_ALWAYS_DRAW_AOE | Always draw affected area if when the target is invalid (for chain lightning) |
 
 ## Even More Target
-*Set through option.flags2 parameter of choose_target and choose_multiple_targets.*
+*Set through option.flags2 parameter of `choose_target()` and `choose_multiple_targets()`:*
 | TARGET FLAG 2 | DESCRIPTION |
 | ------------- | ------------- |
 | TARGET2_NO_MULTIPLE_MARKERS | Don't add markers in squares that already have markers |
@@ -207,7 +210,7 @@ Flags category lists :
 | TARGET2_DISABLE_BUTTON | Disable "Attack" button in the use item dialog |
 
 ## Damage
-*Flags for knockback_mob() and knockback_mobs() are:*
+*Flags for `knockback_mob()`, `knockback_mobs()`, `damage_tile()`, `explosion()`, `make_attack_params()` and `set_damage_flags()` are:*
 | DAMAGE FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | DF_CRITICAL | Not in use |
@@ -232,6 +235,7 @@ Flags category lists :
 | DF_EXTRA_POISON_DAMAGE | Target suffers 1 extra damage if it's poisoned (for venom edge) |
 
 ## Damage Types
+*Used for `mob_affinity()`, `damage_tile()`, `make_attack_params()`. Also for definition like cards, abilities, attacks:*
 | DAMAGE TYPE | DESCRIPTION |
 | ------------- | ------------- |
 | DT_PHYSICAL | ??? |
@@ -243,6 +247,7 @@ Flags category lists :
 | DT_CURE| ??? |
 
 ## Astar
+*Flags for `find_path()`, `find_path_for_mob()` and `ai_move_to_cautious()` are:*
 | ASTAR FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | ASTAR_ADJACENT | Find path to adjacent cell of target |
@@ -265,7 +270,7 @@ Flags category lists :
 | ASTAR_AVOID_DANGER | Avoid cells marker with CF_DANGER |
 
 ## Move
-*Flags for push_mob() and update_mob_movement() are:*
+*Flags for `push_mob()` and `update_mob_movement()` are:*
 | MOVE FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | MOVE_IGNORE_BLOCKING | Ignores all blocking when moving |
@@ -280,6 +285,7 @@ Flags category lists :
 | MOVE_IGNORE_HAZARDS | Do not let hazards such as caltrops block the movement |
 
 ## Ignore
+*Flags for `is_move_blocked()` and `is_move_blocked2()` are:*
 | IGNORE FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | IGNORE_MOBS_GOOD | Ignore the mobs on the heroes' side |
@@ -309,6 +315,7 @@ Flags category lists :
 > [!WARNING]
 > This flag is incomplete due to lack of documentation, several Fade flags are potentially missing.
 
+*Flags for `fade()` and `fade_async()` are:*
 | FADE FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | FADE_IN | ??? |
@@ -321,15 +328,17 @@ Flags category lists :
 > [!WARNING]
 > This flag is incomplete due to lack of documentation, several Music flags are potentially missing.
 
+*Flags for `play_music()` and `resume_music()` are:*
 | MUSIC FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | MUSIC_FADE_IN | ??? |
 | MUSIC_FADE_OUT | ??? |
 | MUSIC_PLAY_ONCE | ??? |
 | MUSIC_CROSSFADE | ??? |
+| PLAY_ONCE_PER_FRAME | ??? |
 
 ## Color
-*You can use colour codes instead of hexadecimal values, but use a hexadecimal value if you want more specific colours. Flags for say_line(), say_line_async() and all the ctx hooks and GUI like confirm_use_item(), add_damage_text(), add_damage_text2(), image_button(), slider(), text_button(), fade(), fade_async() and reset_fade().*
+*You can use colour codes instead of hexadecimal values, but use a hexadecimal value if you want more specific colours. Flags for `say_line()`, `say_line_async()` and all the ctx hooks and GUI like `confirm_use_item()`, `add_damage_text()`, `add_damage_text2()`, `image_button()`, `slider()`, `text_button()`, `fade()`, `fade_async()` and `reset_fade()`:*
 | COLOR FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | COLOR_WHITE | ??? |
@@ -346,7 +355,18 @@ Flags category lists :
 | COLOR_PURPLE | ??? |
 | COLOR_TEXT_ACTION | ??? |
 
+## GUI
+> [!WARNING]
+> This flag is incomplete due to lack of documentation, several GUI flags are potentially missing.
+
+*Flags for `add_damage_text()` and `add_damage_text2()` are:*
+| GUI FLAG | DESCRIPTION |
+| ------------- | ------------- |
+| GUI_CENTER | ??? |
+| DMG_TEXT_COUNTDOWN | ??? |
+
 ## Trigger
+*Used for definition object with trigger_flags:*
 | TRIGGER FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | TRIGGER_WALKING | Trigger the object when a mob walks on it |
@@ -354,7 +374,7 @@ Flags category lists :
 | TRIGGER_DEAD | Trigger the object even when the mob is dead |
 
 ## Spawn
-*Flags for spawn() are:*
+*Flags for `spawn()` are:*
 | SPAWN FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | SPAWN_DONT_TRIGGER_ON_SPAWN | Don't trigger on_spawn callback when spawning the object |
@@ -363,6 +383,7 @@ Flags category lists :
 | SPAWN_SILENT | Do not play spawn_sound when spawning |
 
 ## Spawner Group
+*Flags for `activate_spawner_group()` are:*
 | SPAWNER FLAG | DESCRIPTION |
 | ------------- | ------------- |
 | SPAWNER_FOCUS_CAMERA | The camera is focused to each spawner in the spawn group |
@@ -372,6 +393,7 @@ Flags category lists :
 | SPAWNER_NO_WAIT_SPAWNFX | Don't block for the duration of the spawn FX |
 
 ## Condition
+*Used for `clear_condition()`, `get_condition()`, `get_condition_value()`, `has_any_condition()`, `is_harmful_condition()`, `set_condition()`, `condition_description()`. Also for definition like weapons, abilities, attacks:*
 | CONDITION ID | IMMUNITY ID | DESCRIPTION  |
 | ------------- | ------------- | ------------- |
 | C_POISON | IMMUNE_POISON | Incoming damage is increased by 1. End when recovers health (duration has no effect) |
