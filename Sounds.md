@@ -253,6 +253,7 @@ List of predefined sounds
 "scorpion_die"\
 "scorpion_move"\
 "scroll"\
+"seal_disappear"\
 "secret_bridge"\
 "secret_door_open"\
 "shido_adventurer_move"\
