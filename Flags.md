@@ -127,13 +127,13 @@ Flags category lists :
 *Flags for `clear_ai_flag`, `get_ai_flag()`, `set_ai_flag()` and ai_flags from `def_mob(def)` are:*
 | AI FLAG | DESCRIPTION |
 | ------------- | ------------- |
-| AI_DISABLE | The mob's brain is deactivate, can't act, move or attack |
-| AI_AGRESSIVE | ??? |
-| AI_BULLY | ??? |
-| AI_TARGET_MAGES | ??? |
-| AI_AVOID_OPP_ATTACKS | ??? |
+| AI_DISABLE | Brain is deactivate, can't act, move or attack (can still perform opportunity attack) |
+| AI_AGGRESSIVE | Targets the nearest accessible heroes/ally, if there are several targets at the same distance, attack the heroes/ally with the lowest health |
+| AI_BULLY | Targets the heroes/ally with the lowest health (it doesn't avoid opportunities) |
+| AI_TARGET_MAGES | Targets the nearest accessible heroes/ally, if there are several targets at the same distance, priority target on Oiko |
+| AI_AVOID_OPP_ATTACKS | Avoids opportunities to attack, targets the nearest accessible heroes/ally |
 | AI_FORCE_ENABLE | ??? |
-| AI_IMMOBILE | The mob cannot moving, but can still perform actions |
+| AI_IMMOBILE | Cannot moving, but can still perform actions |
 
 ## Item
 *Used for `found_item_type()`. Mainly for definitions like cards items-abilities and attacks:*
