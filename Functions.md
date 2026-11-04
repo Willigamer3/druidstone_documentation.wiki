@@ -170,6 +170,11 @@ Functions category lists :
 
 * `apply_darkness_to_map(map, animated, switch_music)` *???*
 * `begin_cinematic(map)` *???*
+* `check_lof_directional(map, x1, y1, x2, y2)` *???*
+* `check_los(map, x1, y1, x2, y2, block_flags, debug_draw, ignore_last_cell, ignore_obj)` *???*
+* `check_los_area(map, x1, y1, w1, h1, x2, y2, w2, h2)` *???*
+* `check_los_cover(map, x1, y1, x2, y2)` *???*
+* `check_los_mob(mob1, mob2)` *???*
 * `clear_darkness_from_map(map, animated)` *???*
 * `destroy_warts(map, x, y)` *???*
 * `end_cinematic(map)` *???*
@@ -213,10 +218,12 @@ Functions category lists :
 * `is_room_revealed(map, room)` *???*
 * `is_valid_cell(map, x, y)` *Returns true when the x,y coordinates are valid for the given map; otherwise false*
 * `kill_delayed(map)` *???*
+* `los_raycast(map, x1, y1, x2, y2, block_flags, debug_draw, ignore_last_cell, ignore_obj)` *???*
 * `map_edge_world_pos(map, x, y, edge)` *???*
 * `map_timestamp(map)` *???*
 * `map_to_world(map, x, y)` *???*
 * `map_vertex_world_pos(map, x, y)` *???*
+* `reset_fade(color, value, flags)` *???* 
 * `reveal_map(map, show)` *???*
 * `reveal_room(map, room_number, show)` *???*
 * `sample_height(map, world_pos)` *Samples the floor height at the given world space coordinates taking heightmaps, platforms and (elevated) floors into account. Returns the height, i.e. the y in world coordinates, if something is found; otherwise 0.0*
@@ -262,23 +269,7 @@ Functions category lists :
 
 ## World Map
 
-* `def_site(def)` *Declares a new site. After declaration, the site needs to visualized on the world map using global `hook on_enter_world_map`*
-> ```ruby
->-- define a new site on the world map
->def_site{
->	name = "testmod.test_site",
->	ui_name = "O'Mighty Site of Testing",
->}
->
->-- make alterations to the world map
->register_global_hook("on_enter_world_map", function(map)
->	local site = spawn("map_herb_plant", map, 0, 0, 0)
->	register_named_obj(map, site, "testmod.test_site")
->	set_world_pos3(site, 103.9435, 1.2914, -129.9235)
->	set_world_rot_euler(site, 0.0, math.rad(39,4243), 0.0)
->	set_obj_scale3(site, 0.45, 0.45, 0.45)
->end)
->```
+* `def_site(def)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_sitedef)*
 * `is_main_menu_map(map)` *???*
 * `is_world_map(map)` *Returns true if the player is currently on the world map; otherwise false*
 * `hide_site(map, site_name, hide)` *Hides a site on the world map; it cannot be viewed, nor can it be clicked for the missions window*
@@ -288,58 +279,8 @@ Functions category lists :
 
 ## Campaign and Missions
 
-* `def_campaign(def)` *Declares a new campaign*
-* `def_mission(def)` *Declares a new mission*
-> ```ruby
->def_mission{
->	name = "testmod.test",
->	site = "testmod.test_site",
->	ui_name = "Test Mission",
->	level_filename = "mod_data/levels/test.level",
->	letter_text =
->		"From: The devs\n" ..
->		"To: To all modders\n" ..
->		"Subject: Welcome!\n\n" ..
->		"Welcome to modding Druidstone! We hope to see lots of cool mods in the coming months.",
->	locked = false,
->	loot = { "testmod.shovel", "testmod.t_shirt", "testmod.necklace" },	-- contents of the loot box
->}
->```
-
-> [!NOTE]
-> If you want to create several missions on your site, use `next_mission` so that you can add missions one after the other and link them together:
->```ruby
->def_mission{
->	name = "$mod.first_mission", 
->	site = "$mod.globally_defined_site",
->	ui_name = "Surface",
->	level_filename = "mod_data/levels/surface.level",
->	letter_text = "From: XXX\n" ..
->	"To: YYY\n" ..
->	"Subject: Druidstone modders are being stored underground.\n\n" ..
->	"Thats why no mew mods!!!",
->	next_mission = "$mod.second_mission",
->	locked = false,
->}
->
->def_mission{
->	name = "$mod.second_mission",
->	site = "$mod.globally_defined_site",
->	ui_name = "Modders Prison",
->	level_filename = "mod_data/levels/modders_prison.level", 
->	next_mission = "you get it, right?",
->	locked = false,
->}
->```
-
-> [!TIP]
-> You can also create a table within the letter so that you can generate multiple pages, enabling you to create longer texts:
->```ruby
->letter_text = {
->	"Subject: Let's introduce some pages!\n\n" ..
->	"Hello, i'm the 1st page!", "I'm the 2nd page now! get it?"
->}
->```
+* `def_campaign(def)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_campaigndef)*
+* `def_mission(def)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_missiondef)*
 * `complete_bonus_objective(mission_name, objective_id)` *???*
 * `complete_mission(difficulty, mission_name)` *???*
 * `find_mission(mission_name)` *???*
@@ -536,6 +477,8 @@ Functions category lists :
 
 ## Objects
 
+* `def_object(desc, aux, remember)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_objectdesc-aux-remember)*
+* `def_breakable(name, spawn_on_death, hp, flags)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_breakablename-spawn_on_death-hp-flags)*
 * `attach_obj(obj, parent_obj)` *???*
 * `clear_flag(obj, flag)` *Flips off a flag on the specified object. See [Object Flags](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#object)*
 * `destroy(obj)` *Destroys an object from the map*
@@ -694,6 +637,7 @@ Functions category lists :
 
 ## Mobs
 
+* `def_mob(def)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_mobdef)
 * `can_act(mob, [check_confused])` *Returns true when the mob can act:*
 > [!NOTE]
 > * is on the map, i.e. has not been destroyed
@@ -900,7 +844,7 @@ Functions category lists :
 
 ## Cards
 
-* `def_card(...)` *???*
+* `def_card(def)` *See [Card Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Card-Definitions)*
 * `find_card(card_name)` *Return the table of the card, like `get_card()`*
 * `get_equipped_card(mob, slot)` *Returns the name of the card in the assigned slot, or nil if there is no card in the slot. Here is the list of ItemSlot:*
 > [!NOTE]
@@ -1059,6 +1003,11 @@ Functions category lists :
 
 ## Models
 
+* `def_material(def)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_materialdef)*
+* `def_shader(def)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_shaderdef)*
+* `def_swipe(name, material, speed)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_swipename-material-speed)*
+* `def_texture(filename, format)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_texturefilename-format)*
+* `def_texture_array(filename, width, height, array_size, format)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_texture_arrayfilename-width-height-array_size-format)*
 * `attach_bone(obj, parent_obj, bone_name)` *???*
 * `fade_model(obj, target_dissolve, time)` *???*
 * `fade_model_async(obj, target_dissolve, time, destroy_obj)` *???*
@@ -1122,7 +1071,7 @@ Functions category lists :
 
 ## Particles
 
-* `def_particles(def)` *???*
+* `def_particles(def)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_particlesdef)*
 * `fade_particles(obj, time)` *???*
 * `hide_particles(obj, hide)` *???*
 * `is_particle(obj)` *???*
@@ -1135,7 +1084,7 @@ Functions category lists :
 
 * `cross_fade_anim(obj, name, fade, wrap_mode, use_diagonals)` *???*
 * `cross_fade_anim_and_resume_idle(obj, name, fade, use_diagonals)` *???*
-* `def_anim_events(filename, ...)` *???*
+* `def_anim_events(filename, ...)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_anim_eventsfilename-)*
 * `enable_animator(obj, enable)` *???*
 * `end_wait_anim_event(obj, timeout)` *???*
 * `get_anim_event_time(obj, anim_name, event_name)` *???*
@@ -1189,6 +1138,7 @@ Functions category lists :
 
 ## GUI
 
+* `def_gui_element(name, format)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_gui_elementname-format)*
 * `add_damage_text(text, obj, [color], [font], [delay_in_seconds], [flags])` *Displays a short text above an object/mob*
 * `add_damage_text2(map, text, pos, color, font, delay_in_seconds, flags)` *Displays a short text above a specific position by using global vectors*
 * `checkbox(text, id, x, y, value, styles)` *???*
@@ -1253,8 +1203,8 @@ Functions category lists :
 
 ## Audio
 
-* `def_audio_stream(name, filename, volume, loop_start_sec, loop_end_sec)` *???*
-* `def_sound(name, filename, volume, pitch, pitch_random)` *???*
+* `def_audio_stream(name, filename, volume, loop_start_sec, loop_end_sec)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_audio_streamname-filename-volume-loop_start_sec-loop_end_sec)*
+* `def_sound(name, filename, volume, pitch, pitch_random)` *See [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions#def_soundname-filename-volume-pitch-pitch_random)*
 * `fade_music(time, volume)` *???*
 * `fade_music_async(time, volume)` *???*
 * `get_music_volume()` *???*
