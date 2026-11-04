@@ -1,5 +1,5 @@
 # Scripting
-* Asset Definitions
+* [Asset Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Asset-Definitions)
 * [Card Definitions](https://github.com/Willigamer3/druidstone_documentation/wiki/Card-Definitions)
 * [Functions](https://github.com/Willigamer3/druidstone_documentation/wiki/Functions)
 * [Hooks](https://github.com/Willigamer3/druidstone_documentation/wiki/Hook)
