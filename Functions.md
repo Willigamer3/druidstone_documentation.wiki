@@ -257,8 +257,8 @@ Functions category lists :
 > | -1 | easy |
 > | 0 | normal |
 > | 1 | hard |
-* `game_state.current_mission` "Return the game mission name string*
-* `game_state.gold` "Return the game amount of total gold accumulated by the player. Usefull for specific customisation merchant/item buy*
+* `game_state.current_mission` *Return the game mission name string*
+* `game_state.gold` *Return the game amount of total gold accumulated by the player. Usefull for specific customisation merchant/item buy*
 
 ## World Map
 
@@ -645,7 +645,7 @@ Functions category lists :
 >```
 * `set_world_rot_euler(obj, x, y, z)` *Rotate obj using euler angles given by x-, y-, and z-parameters*
 * `shake_obj(obj, intensity, duration)` *???*
-* vshatter_forcefield(obj)` *???*
+* `shatter_forcefield(obj)` *???*
 * `spawn(obj_type, [map], [x], [y], [facing], [id], [respawn_obj], [spawn_flags])` *Spawns an object and returns the new instance*
 > [!NOTE]
 > | Parameter | Description |
@@ -663,7 +663,7 @@ Functions category lists :
 >local skelly1 = spawn("skeleton")    -- spawn a skeleton next to the active hero
 >local skelly2 = spawn("skeleton", map, some_x, some_y)  -- spawn skeleton on map at some_x, some_y
 >```
-* `spawn_at_obj(obj_type, obj)` *Spawns and returns an object of type obj_type in the square occupied by obj
+* `spawn_at_obj(obj_type, obj)` *Spawns and returns an object of type obj_type in the square occupied by obj*
 * `wait_drop_obj(map)` *???*
 * `ui_name_decorated(obj)` *???*
 
@@ -1189,8 +1189,8 @@ Functions category lists :
 
 ## GUI
 
-* `add_damage_text(text, obj, [color], [font], [delay_in_seconds], [flags])` *???*
-* `add_damage_text2(map, text, pos, color, font, delay_in_seconds, flags)` *???*
+* `add_damage_text(text, obj, [color], [font], [delay_in_seconds], [flags])` *Displays a short text above an object/mob*
+* `add_damage_text2(map, text, pos, color, font, delay_in_seconds, flags)` *Displays a short text above a specific position by using global vectors*
 * `checkbox(text, id, x, y, value, styles)` *???*
 * `confirm_dialog(title, text, ...)` *???*
 * `combobox(id, x, y, width, value, values, styles)` *???*
@@ -1203,7 +1203,7 @@ Functions category lists :
 * `hide_cursor()` *Disable the mouse cursor on the screen*
 * `hud_print(map, text, duration)` *Displays a central text (useful for new infos during mission)*
 * `image_button(id, image, hover_image, x, y, styles, scale, color)` *???*
-* `is_any_gui_item_hovered()` *???*
+* `is_any_gui_item_hovered()` *Returns true if the mouse hovers over the panel action icons from heroes*
 * `is_modal_dialog_open()` *???*
 * `is_mouse_pressed(button)` *???*
 * `message(text, where, title_image, frame_type, num_options)` *???*
@@ -1222,7 +1222,7 @@ Functions category lists :
 * `text_input(text, max_length, cursor_x)` *???*
 * `text_width(text, font)` *???*
 * `title_bar_width(text, font)` *???*
-* `tutorial_abilities()` **Display tutorial box about heroes abilities uses*
+* `tutorial_abilities()` *Display tutorial box about heroes abilities uses*
 * `tutorial_forest_awareness()` *Display tutorial box about spawners and reinforcements*
 * `tutorial_saves()` *Display tutorial box about autosave*
 * `unlock_achievement()` *Get achievement unlocked on Steam. Doesn't affect on mods*
