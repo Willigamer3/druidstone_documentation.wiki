@@ -42,7 +42,7 @@ Flags category lists :
 | M_NO_AUTOSAVE | Prevents automatic saving at the start of a level/battle |
 | M_DISABLE_ALT | Prevents the Alt key from being used to display the additional-level interfaces |
 | M_NO_FOG_CLOSE_UP | ??? |
-| M_STIRLING_SUMMONED | ??? |
+| M_STIRLING_SUMMONED | Used whilst playing the Stirling harmonica, that doesn't summon him, but automatically extract 25% golds at the end of the battle |
 | M_REWIND_AVAILABLE | ??? |
 | M_AI_PRESERVE_BARRELS | Prevents AIs targets your heroes if they’re close to an explosive barrel (to be honest, I’ve never actually been able to test this properly) |
 | M_NO_VICTORY_TEXT | Prevents the victory or defeat text from appearing, but still plays the heroes victory animations and the music |
