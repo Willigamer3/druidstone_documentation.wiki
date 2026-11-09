@@ -138,6 +138,7 @@ List of predefined sounds
 
 ### H
 "hand_crossbow"\
+"harmonica"\
 "haste"\
 "hero_damaged"\
 "hero_die"\
