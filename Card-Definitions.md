@@ -12,7 +12,7 @@ The cards in Druidstone are interface elements within a vast set of features for
 ***
 ### Every Cards Def
 * **name**: *the name of the object to define or replace*
-* **item_icon**: *number of icon index in the texture atlas (between 0-180 if vanilla icon)
+* **item_icon**: *number of icon index in the texture atlas (between 0-180 if vanilla icon)*
 * **icon_texture**: *(optional) filename of the icon atlas. Icons are 85×85 and the width and height of the atlas must be multiple of icon size*
 > [!IMPORTANT]
 > Use the `load_texture()` source code to enable the icon to be displayed: E.g. `load_texture("mod_data/textures/your_atlas_items.png", "rgba8")`
@@ -22,7 +22,7 @@ The cards in Druidstone are interface elements within a vast set of features for
 * **description_focused**: *(optional) new special description below when you use "Focus" action*
 * **can_use_item = function(mob, item_name)**: *(optional) refers a function before use the card*
 * **can_cancel_item = function(mob, item_name)**: *(optional) refers a function before cancel an effect*
-* **on_use_item = function(mob, item_name)**: *(optional) refers a function when you use the card*
+* **on_use_item = function(mob, item_name, target_x, target_y)**: *(optional) refers a function when you use the card*
 * **on_init_equipment = function(mob)**: *(optional) refers a function at the beginning of the battle*
 ```ruby
 -- lantern weapon source code
@@ -37,8 +37,8 @@ end,
 
 ### def_ability(desc)
 Abilities are a variety of actions, which may include attacks, healing, buffs, move, and more. They can also be assigned to the skill slots of your heroes on the world map.
-* **ability_type**: *"r" = red (attack), "g" = green (healing, buffs), "b" = blue (moving, extras, misc)*
-* **damage**: *(optional) "w" = use weapon's damage, "b" = use base damage from mob definition or custom damage*
+* **ability_type**: *`r` = red (attack), `g` = green (healing, buffs), `b` = blue (moving, extras, misc)*
+* **damage**: *(optional) `w` = use weapon's damage, `b` = use base damage from mob definition or custom damage*
 * **range**: *(optional)*
 * **require_melee_weapon**: *(optional) true or false*
 * **require_ranged_weapon**: *(optional) true or false*
@@ -49,12 +49,12 @@ Abilities are a variety of actions, which may include attacks, healing, buffs, m
 * **damage_flags**: *(optional) view [Damage Flags (DF)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage)*
 * **duration**: *(optional) increases the effect duration (per round)*
 * **projectile_type**: *(optional) define spell/object to throw*
-* **attack_sound**: *(optional) "swing" or "throw" or "bow" or "hand_crossbow" or "$default" (often for basic attack)*
+* **attack_sound**: *(optional) `swing` or `throw` or `bow` or `hand_crossbow` or `$default` (often for basic attack)*
 * **attack_anim_right**: *(optional)*
 * **attack_anim_left**: *(optional)*
 
 ### def_passive(desc)
-Passive cards are permanent bonuses for your hero; they are usually unlocked when your hero level up.
+Passive cards are permanent bonuses for your hero, they are usually unlocked when your hero level up.
 
 ### def_weapon(desc)
 Weapons are equipped in the left and right hand slots of your inventory; some weapons require only one hand slot to be used, whilst some require both hands. The damage value is the card’s main attribute; attacks made with the equipped weapon are automatically added to your action list.
@@ -62,10 +62,10 @@ Weapons are equipped in the left and right hand slots of your inventory; some we
 * **range**: *define the target range in squares for ranged weapons (per square)*
 > [!IMPORTANT]
 > If you have a ranged melee weapon such like a spear, use the item flag `IF_SPEAR` instead
-* **weapon_type**: *"melee" or "ranged"*
+* **weapon_type**: *`melee` or `ranged`*
 * **damage_type**: *view [Damage Types (DT)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage-types)*
 * **anim_set**: *1 = light weapon anim, 2 = staff anim, 3 = bow anim, 4 = heavy weapon anim, 5 = crossbow anim?, 6 = spear anim*
-* **attack_sound**: *"swing" or "throw" or "bow" or "hand_crossbow" or "$default" (often for basic attack)*
+* **attack_sound**: *`swing` or `throw` or `bow` or `hand_crossbow` or `$default` (often for basic attack)*
 * **price**: *purchase of the item from the merchant*
 * **card_style**: *(optional) "text_box", the name of the power-effect becomes the description instead. Takes up all the space on the card*
 * **attack_anim_right**: *(optional)*
@@ -75,13 +75,13 @@ Weapons are equipped in the left and right hand slots of your inventory; some we
 They take up the armor slot in the inventory. Some armor can only be equiped by specific heroes. The health value is the card’s main attribute.
 * **armor_health_bonus**: *initial health benefit*
 * **price**: *purchase of the item from the merchant*
-* **card_style**: *(optional) "text_box", the name of the power-effect becomes the description instead. Takes up all the space on the card*
+* **card_style**: *(optional) `text_box`, the name of the power-effect becomes the description instead. Takes up all the space on the card*
 
 ### def_accessory(desc)
 They take up the accessory slot in the inventory.
 * **price**: *purchase of the item from the merchant*
 * **range**: (optional) *Range of use during actions such like summons (per square)*
-* **card_style**: *(optional) "text_box", the name of the power-effect becomes the description instead. Takes up all the space on the card*
+* **card_style**: *(optional) `text_box`, the name of the power-effect becomes the description instead. Takes up all the space on the card*
 
 ### def_consumable(desc)
 Consumable items are usually found in chests or are used for quests. They don't have specific slots in the inventory as they can only be used during battle.
@@ -100,31 +100,33 @@ Modding custom cards also allows you to create your own effects and abilities by
 * **cost**: *(optional) requirement gems (you cannot make cumulative power increase requires)*
 * **leech_kill**: *(optional) heals when you kill an enemy*
 * **leech**: *(optional) heals when you hit an enemy*
-* **tooltip**: *(optional) "%card" or description*
+* **tooltip**: *(optional) `%card` or description*
 * **damage_flags**: *(optional) view [Damage Flags (DF)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage)*
 ```ruby
 -- venom_edge weapon source code
 powers = {{ id = "extra_poison_damage", name = "Poisoned: +1 damage", cost = 0, tooltip = "Deal +1 damage with melee attack if the target is poisoned." }},
 ```
 
-<ins>Other Define:</ins>
+<ins>Other Define:</ins>\
+* -------------------------------- ATTACK BONUS --------------------------------
 * `power_damage_bonus(value, gem_value)` *increases the damage attack-effect*
 * `power_range_bonus(value, gem_value)` *increases the range attack-effect*
 * `power_pierce(value, gem_value)` *increases the piece attack-effect*
 * `power_knockback(value, gem_value)` *increases the knockback attack-effect*
-* `power_reach(value, gem_value)` *increases the reach attack*
-
+* `power_reach(value, gem_value)` *increases the reach attack*  
+-------------------------------- ARMOR BONUS --------------------------------
 * `power_speed_bonus(value, gem_value)` *increases the speed of the hero*
 * `power_armor_bonus(value, gem_value)` *increases the armor of the hero*
-* `power_health_bonus(value, gem_value)` *increases the health of the hero*
-
+* `power_health_bonus(value, gem_value)` *increases the health of the hero*  
+-------------------------------- OTHERS BONUS --------------------------------
 * `power_equip_ability(string, number, gem_value)` *add a new effect to use*
 * `power_add_uses(string, number, gem_value)` *increases the number of an effect*
-* `power_add_uses_per_gem(value)` *ability increases per gems spent (can be nil)*
+* `power_add_uses_per_gem(value)` *ability uses increases per gems spent, automatically set up 3 gem slots. Defaults to 1*
 * `power_inflict(flags, gem_value)` *view [Conditions (C)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition), inflicts a condition on an enemy*
-* `power_immunity(flags, gem_value)` *view [Conditions (C)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition), makes a character immune to a condition*
-* `power_affinity(flags, string, gem_value)` *view [Damage Types (DT)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage-types), string = "resist" or "weak" or "immune", changes the resistance of the hero*
+* `power_immunity(flags, gem_value)` *view [Conditions (C)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#condition), makes the hero immune to a condition*
+* `power_affinity(flags, string, gem_value)` *view [Damage Types (DT)](https://github.com/Willigamer3/druidstone_documentation/wiki/Flags#damage-types), string = `absorb`, `resist`, `weak` or `immune`, changes the resistance of the hero*
 * `power_duration_bonus(value, gem_value)` *increases the duration of the effect*
+* `power_free_action(gem_value)` *doesn't cost any action points. Defaults to 1*
 * `power_name(string, string)` *first string = power effect, second string = name-description-effect*
 > [!NOTE]
 > "gem_value" can be `nil`
@@ -137,6 +139,13 @@ powers = { power_immunity(C_POISON, 0), power_add_uses("shift", 3, 1) },
 
 -- ring accessory source code
 powers = { power_health_bonus(2, 0), power_add_uses("shield", 1, 1) },
+```
+
+> [!TIP]
+> Use `dummy` as the id reference name if you want an ability that can be used an unlimited number of times:
+```ruby
+-- bandage ability source code
+powers = { { id = "dummy", name = "Revive 1 target", cost = 0, tooltip = "%card" } },
 ```
 
 <ins>Power Function Define:</ins>
